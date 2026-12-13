@@ -1,0 +1,89 @@
+ol.stages {
+  gap: clamp(12px, 8.4vw, 120px);
+  padding-block: clamp(28px, 3vw, 42px);
+  list-style: none;
+}
+
+.stages li {
+  --phone: clamp(92px, 19.2vw, 276px);
+
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+}
+
+.stages li > span {
+  --w: var(--phone);
+}
+
+.stage {
+  font-size: var(--text-prose);
+  font-weight: 600;
+}
+
+.structure {
+  display: grid;
+  grid-template-columns: minmax(0, 300fr) minmax(0, 996fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.wireframes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 32px);
+}
+
+.wireframes img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.12);
+}
+
+div.pair {
+  gap: clamp(16px, 2.8vw, 40px);
+  padding-block: clamp(32px, 4.2vw, 60px);
+}
+
+.pair > span {
+  --w: clamp(120px, 14.9vw, 214px);
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 390px));
+  gap: 20px;
+  justify-content: end;
+}
+
+.logos img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+span.subject {
+  --w: inherit;
+}
+
+@media (max-width: 900px) {
+  .structure {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .logos {
+    justify-content: start;
+  }
+}
+
+@media (max-width: 640px) {
+  ol.stages {
+    padding-inline: 12px;
+  }
+
+  .wireframes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
