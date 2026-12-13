@@ -54,6 +54,8 @@ export type Project<Slug extends string = string> = {
   /** The one or two pictures the case study opens on; the first also stands in for it as the next project. */
   opening: Shot[];
   links: ProjectLink[];
+  /** The annoyance it began with, and one number for the result. Projects with one are listed in About. */
+  origin?: { annoyance: string; value: string; label: string };
 };
 
 /** Checks a project's data and keeps its slug as an exact type, so stories.ts can tell when one has no story. */

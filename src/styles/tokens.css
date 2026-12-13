@@ -1,10 +1,11 @@
 /* The site's values. A change here reaches every page and every project. */
 
 :root {
-  --ground: #ffffff;
-  --ink: #0f0f10;
-  --muted: #4b4b50;
-  --line: rgb(15 15 16 / 0.13);
+  /* Neutrals. All lean very slightly warm, and none is pure white or black. The social image repeats the first three. */
+  --ground: #fdfcfa;
+  --ink: #131210;
+  --muted: #4c4a46;
+  --line: rgb(19 18 16 / 0.13);
   --panel: #efede8;
   --gutter: clamp(16px, 3.34vw, 48px);
   --rail: 1440px;

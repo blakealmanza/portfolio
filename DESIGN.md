@@ -11,7 +11,7 @@ The home page is one plain sentence, then a grid of the work. Each project has o
 
 ## Color
 
-The portfolio is white (`--ground`) with near-black ink (`--ink`), gray supporting text (`--muted`), and a warm panel (`--panel`) behind small pieces of interface.
+The portfolio is off-white (`--ground`) with near-black ink (`--ink`), gray supporting text (`--muted`), and a panel (`--panel`) behind small pieces of interface. These neutrals all lean very slightly warm, faint enough that the page still reads as white. Never use pure white or pure black for a surface or text. The one exception is Mosaic's black band, which has to match the black in its renders.
 
 Project colors are one family: about the same lightness and strength, with only the hue changing. Text on them is near-black with a hint of the hue, at 10:1 contrast or better. A new project picks a new hue, never a louder or darker color.
 
@@ -42,6 +42,7 @@ Host Grotesk everywhere. A project's own typeface is used only for its name, nev
 ## Motion
 
 - Opening a project: the tile's color grows into the opening, and its name and picture travel with it (`transitions.css`, `transitions.ts`). Check it in Safari as well as Chrome.
+- Opening a project from a row in About fades the case study in, since no tile is there to grow.
 - The header takes the color of the section under it.
 - The headline does not animate. Everything respects reduced motion.
 
@@ -50,6 +51,6 @@ Host Grotesk everywhere. A project's own typeface is used only for its name, nev
 - `components/primitives/`: `Card` (panel, white, outline or dashed), `Grid`, `Split`, `Stack`, `Container`, `StoryCopy`, `Statement`, `ItemLabel`, `Captioned`, `Reveal`.
 - `components/sections/`: `Section`, `Beside`, `Band`, `Pair`, `Choices`, `Figures`, `Steps`, `Annotated`, `Tabs`.
 - `components/media/`: `Screen` for a screenshot or a crop of one, `Phone`, `ShotFrame`, `LoopVideo`.
-- `components/project/`: the three places a project appears in its color, which are its tile, its opening and the next-project band.
+- `components/project/`: the three places a project appears in its color, which are its tile, its opening and the next-project band, plus `OriginList`, the rows in About that name a project on its color.
 
 Each case study is composed from these in its own order. The problem statement comes first or second; the order after that is the project’s own. The README says where each kind of change goes.

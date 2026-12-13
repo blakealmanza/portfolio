@@ -16,6 +16,9 @@ export const leaveTypes = ["case-back", "case-leave"];
 /** Transition types for a link into a case study: how it was opened, and which band it opens. */
 export const openTypes = (slug: string, via: Via) => [via, `to-${slug}`];
 
+/** Transition types for a plain text link into a case study, which fades in because no tile grows into it. */
+export const fadeTypes = ["case-fade", "case-leave"];
+
 /** A homepage tile shares only when its own case study opens, or on the way back to its slot. */
 export function homeShare(slug: string, className: string): ViewTransitionClass {
   return {

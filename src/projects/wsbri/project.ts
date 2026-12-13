@@ -7,6 +7,7 @@ export const wsbri = defineProject({
   title: "Washington State Barrel Racing Info",
   kind: "Event calendar",
   summary: "Event schedules, arenas and producer notices for Washington barrel racers, all in one place.",
+  origin: { annoyance: "Schedules scattered across three websites", value: "200+", label: "users, one calendar" },
   shortTitle: "WSBRI",
   face: { family: "var(--font-martel)", weight: 400, tracking: "0" },
   theme: { bg: "#E8D4BB", ink: "#231B11" },

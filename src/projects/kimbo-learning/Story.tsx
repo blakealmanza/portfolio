@@ -31,7 +31,7 @@ export function Story() {
         <Screen src={choose} alt="Story ideas about space to choose from" region={[528, 162, 1824, 1542]} phone={[564, 396, 1188, 1296]} width={824} />
       </Beside>
 
-      <Band bleed bg="#0c3a4d" ink="#fff" soft="#b9d3db">
+      <Band bleed bg="#0c3a4d" ink="#f3f8fa" soft="#b9d3db">
         <StoryCopy label="Chapter 2 of 4" title="Choose what happens next">
           Each chapter is a short passage that ends in a decision, so the reader steers the story they’re practicing with.
         </StoryCopy>

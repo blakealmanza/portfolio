@@ -10,6 +10,7 @@ export const priceRight = defineProject({
   title: "PriceRight",
   kind: "Pricing app",
   summary: "An app that helps businesses work out what products cost to make and what to sell them for.",
+  origin: { annoyance: "A spreadsheet nobody trusts", value: "25+", label: "screens redesigned" },
   face: systemFace,
   theme: { bg: "#A1E6C3", ink: "#13201A" },
   tile: {

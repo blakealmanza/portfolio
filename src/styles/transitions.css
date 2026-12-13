@@ -46,6 +46,15 @@ html:active-view-transition-type(case-back) {
   }
 }
 
+/* Opened from a plain link, such as a row in About, there is no tile to grow, so the case study fades in as one piece. */
+::view-transition-new(case-study-page) {
+  animation: 300ms ease both vt-fade-in;
+}
+
+html:active-view-transition-type(case-fade) [data-case-study] {
+  view-transition-name: case-study-page;
+}
+
 /* The plate's edge is the crop. Its snapshots stay their natural size, anchored at the top, so nothing stretches. */
 ::view-transition-group(.band) {
   overflow: clip;

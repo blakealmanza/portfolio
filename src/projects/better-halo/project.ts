@@ -9,6 +9,7 @@ export const betterHalo = defineProject({
   title: "Better Halo",
   kind: "Browser extension",
   summary: "A browser extension that makes Halo, the site GCU students use for every class, easier to live with.",
+  origin: { annoyance: "A clunky school portal", value: "1,100+", label: "students using it" },
   face: { family: "var(--font-inter)", weight: 600, tracking: "-0.04em" },
   theme: { bg: "#FEC79E", ink: "#251A13" },
   tile: {

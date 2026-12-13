@@ -26,7 +26,7 @@
 
   .pointers circle {
     fill: var(--ink);
-    stroke: #fff;
+    stroke: var(--ground);
   }
 
   .labels li {

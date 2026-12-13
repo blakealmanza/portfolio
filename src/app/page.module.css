@@ -32,41 +32,51 @@
   gap: var(--gap);
 }
 
-/* About and contact close the page in the same voice as the case studies: a statement, then ruled columns. */
+/* About: how the work starts, the projects that prove it, then who it is and how to reach them. */
 
 .about {
+  /* The right-hand column, shared with the rows above it so the links line up with the project names. */
+  --aside: 435px;
+
   padding: var(--section-gap) 0 clamp(72px, 8vw, 112px);
   scroll-margin-top: calc(var(--header-height) - 40px);
 }
 
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+.aboutTitle {
+  composes: statement from "../styles/type.module.css";
+  margin-bottom: clamp(40px, 4.5vw, 64px);
+  font-weight: 600;
 }
 
-.facts {
-  margin-top: clamp(40px, 5vw, 72px);
-}
-
-.facts > div {
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aside);
+  gap: var(--gap);
+  margin-top: clamp(48px, 5vw, 72px);
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
-.factTitle {
-  composes: item from "../styles/type.module.css";
-}
-
-.facts p {
-  max-width: 34ch;
-  margin-top: 12px;
-  color: var(--muted);
+.bio {
+  composes: opening from "../styles/type.module.css";
+  max-width: 33em;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .contact {
-  margin-top: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  align-content: start;
+  /* Lines the first link's text up with the paragraph's first line, inside its taller tap area. */
+  margin-top: -6px;
+  font-size: var(--text-prose);
+  font-weight: 500;
+}
+
+/* Email and phone each take a line; the links to other sites share one. */
+.contact li:nth-child(-n + 2) {
+  flex-basis: 100%;
 }
 
 .contact a {
@@ -78,10 +88,16 @@
 }
 
 .contact a:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: currentcolor;
 }
 
-/* Phones break the same sentence over five lines. */
+@media (max-width: 1100px) {
+  .about {
+    --aside: 360px;
+  }
+}
+
+/* Phones break the same sentence over five lines. The size is the largest that keeps "that makes" on one. */
 @media (max-width: 640px) {
   .intro {
     min-height: 0;
@@ -89,11 +105,24 @@
   }
 
   .statement {
-    font-size: min(20vw, 7rem);
+    font-size: calc((100vw - 2 * var(--gutter)) * 0.2);
   }
 
   .statement span {
     display: inline;
     white-space: normal;
+  }
+
+  .aboutTitle {
+    font-size: clamp(1.625rem, 7.69vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact {
+    margin-top: 0;
   }
 }

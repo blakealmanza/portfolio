@@ -26,14 +26,14 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#ffffff",
-          color: "#0f0f10",
+          background: "#fdfcfa",
+          color: "#131210",
           fontFamily: "Host Grotesk",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1 }}>{site.name}</div>
-          <div style={{ marginTop: 20, fontSize: 40, fontWeight: 500, color: "#4b4b50", letterSpacing: "-0.02em" }}>
+          <div style={{ marginTop: 20, fontSize: 40, fontWeight: 500, color: "#4c4a46", letterSpacing: "-0.02em" }}>
             {site.role}
           </div>
         </div>

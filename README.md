@@ -26,6 +26,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the real domain when deploying. Canonical URLs and
 | Cards, grids, titles and captions, everywhere | `src/components/primitives/` |
 | How screenshots and phones are drawn | `src/components/media/` |
 | Spacing, corners, shadows, type sizes | `src/styles/tokens.css` |
+| The annoyances listed in About | `origin` in `src/projects/<slug>/project.ts` |
 | Name, contact details, resume | `src/config/site.ts` |
 
 ## Add a project

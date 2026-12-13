@@ -30,7 +30,7 @@ Visitors often scan quickly on desktop during hiring review, then open a case st
 - No scroll-snap or scroll-jacking.
 - Real WebP screenshots, renders from the product’s own model, and one silent MP4 loop. Sample data is labelled as such.
 - Every project has a case study composed from shared sections, in an order that suits its story. Each ends on the next project and a contact footer.
-- Short About section with education, freelance, and certification facts.
+- Short About section: the annoyances three projects began with and one number for each, then education, the kind of role wanted, and contact details.
 - Contact methods: email, phone, LinkedIn, GitHub, and resume PDF. The case study footer leaves out the phone number.
 - No generic skills grid, carousel, mobile hamburger menu, labels above headings, section numbers, or decorative imagery.
 

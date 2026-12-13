@@ -1,0 +1,94 @@
+/* The name and number fill the column the page sets as --aside, so whatever sits below can line up with them. */
+
+.list {
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--aside) * 0.48) calc(var(--aside) * 0.52);
+  align-items: center;
+  min-height: 120px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.annoyance {
+  composes: sub from "../../styles/type.module.css";
+  padding-right: 40px;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.name {
+  justify-self: start;
+  padding: 0 20px;
+  font-size: 1.375rem;
+  line-height: 48px;
+  color: var(--ink);
+  white-space: nowrap;
+  background: var(--bg);
+  border-radius: var(--radius-card);
+  transition: scale 350ms var(--ease-out);
+}
+
+.value {
+  composes: sub from "../../styles/type.module.css";
+  display: block;
+}
+
+.label {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .row:hover .name {
+    scale: 1.05;
+  }
+}
+
+.row:active .name {
+  scale: 0.98;
+}
+
+@media (max-width: 1100px) {
+  .name {
+    padding: 0 14px;
+    font-size: 1.125rem;
+    line-height: 40px;
+  }
+}
+
+/* Keeps the rows clearly smaller than the sentence above them, which shrinks with the window. */
+@media (max-width: 900px) {
+  .annoyance,
+  .value {
+    font-size: var(--text-item);
+  }
+}
+
+/* On phones the annoyance takes its own line, with the project and its number beneath. */
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 140px minmax(0, 1fr);
+    row-gap: 16px;
+  }
+
+  .annoyance {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .value {
+    display: inline;
+    margin-right: 2px;
+  }
+}
+
+/* The narrowest phones can't fit a number and its label on one line, so every row stacks them. */
+@media (max-width: 380px) {
+  .value {
+    display: block;
+  }
+}
