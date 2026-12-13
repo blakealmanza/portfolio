@@ -1,0 +1,85 @@
+/* Runs straight on from the opening, the full width of the window. */
+.about {
+  width: 100vw;
+  margin-top: calc(-1 * var(--story-top));
+  margin-left: calc(50% - 50vw);
+  /* The picture's own ground, so it carries on past its edges. */
+  background: #f8f4ea;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.calendar {
+  width: min(100%, 440px);
+  justify-self: center;
+}
+
+ul.events {
+  padding-block: 12px;
+  list-style: none;
+}
+
+.events li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(8px, 1.1vw, 16px);
+  padding: 13px 0;
+  color: var(--muted);
+}
+
+.events li + li {
+  border-top: 1px solid var(--line);
+}
+
+.events span {
+  flex: none;
+  width: 5.2em;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+div.days {
+  background: #fffefa;
+}
+
+div.state {
+  align-items: flex-start;
+}
+
+div.state img {
+  width: 90%;
+  border-radius: 8px;
+}
+
+@media (min-width: 901px) {
+  /* The panel keeps its shape as the columns narrow, so the calendar always fits. */
+  div.state {
+    height: auto;
+    aspect-ratio: 437 / 554;
+    padding-top: 7%;
+  }
+}
+
+@media (max-width: 900px) {
+  .calendar {
+    justify-self: start;
+  }
+
+  div.state img {
+    width: min(100%, 341px);
+  }
+}
+
+@media (max-width: 640px) {
+  .about {
+    width: auto;
+    margin-top: 0;
+    margin-left: 0;
+    background: none;
+  }
+}
