@@ -1,27 +1,32 @@
 :root {
-  --ground: #0b0b0c;
-  --ink: #f2f1ee;
-  --muted: #a3a19b;
-  --line: rgba(242, 241, 238, 0.1);
-  --gutter: clamp(20px, 5vw, 80px);
-  --rail: 1280px;
+  --ground: #ffffff;
+  --ink: #0f0f10;
+  --muted: #4b4b50;
+  --line: rgb(15 15 16 / 0.13);
+  --panel: #efede8;
+  --gutter: clamp(16px, 3.34vw, 48px);
+  --rail: 1440px;
+  --gap: 20px;
+  --section-gap: clamp(88px, 11.1vw, 160px);
   --header-height: 72px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Type sizes, used through the text styles in src/styles/type.module.css. */
-  --text-hero: clamp(3.25rem, 8.6vw, 6rem);
-  --text-display: clamp(3rem, 7vw, 6rem);
-  --text-heading: clamp(1.5rem, 2.2vw, 2rem);
-  --text-lead: clamp(1.35rem, 2vw, 1.75rem);
-  --text-large: 1.15rem;
+  /* Type sizes, used through the text styles in src/styles/type.module.css. Each was drawn at 1440 and at 390 wide. */
+  --text-figure: clamp(2.25rem, 3.34vw, 3rem);
+  --text-statement: clamp(1.625rem, 3.6vw, 3.25rem);
+  --text-section: clamp(2.125rem, 3.34vw, 3rem);
+  --text-sub: clamp(1.625rem, 2.2vw, 2rem);
+  --text-item: clamp(1.25rem, 1.67vw, 1.5rem);
+  --text-opening: clamp(1.25rem, 1.53vw, 1.375rem);
+  --text-prose: clamp(1.0625rem, 1.4vw, 1.25rem);
   --text-body: 1.0625rem;
-  --text-small: 0.94rem;
+  --text-small: 0.9375rem;
 }
 
 html {
   min-height: 100%;
   overflow-x: clip;
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   scrollbar-color: color-mix(in oklab, var(--chrome-ink, var(--ink)) 28%, transparent) var(--chrome-bg, var(--ground));
 }
@@ -69,26 +74,21 @@ video {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent, var(--ink));
+  outline: 2px solid var(--chrome-ink, var(--ink));
   outline-offset: 4px;
   border-radius: 4px;
 }
 
 ::selection {
-  color: var(--bg, var(--ground));
-  background: var(--accent, var(--ink));
+  color: var(--ground);
+  background: var(--ink);
 }
 
-@media (max-width: 900px) {
-  :root {
-    /* Project names stack above their copy here, so they step down rather than fill the width. */
-    --text-display: clamp(2.5rem, 9vw, 4rem);
-  }
-}
-
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   :root {
     --header-height: 56px;
+    --gap: 12px;
+    --text-body: 1rem;
   }
 }
 
@@ -106,9 +106,9 @@ video {
 }
 
 /*
- * Page transitions. A project's band morphs as a plain colour plate between its homepage slot (or the next-case strip)
- * and the top of its case study, clipping its title, summary, and screens, which travel as their own nested pieces.
- * The header crossfades in place. The rest of the new page is simply there underneath, except on the way back home.
+ * Page transitions. A project's tile grows as a plain colour plate into the top of its case study, and so does the
+ * next-project band at a case study's foot. The name and, where both ends show the same thing, the picture travel as
+ * their own pieces. The header crossfades in place, and the rest of the new page is simply there underneath.
  */
 
 :root {
@@ -166,15 +166,29 @@ html:active-view-transition-type(case-back) {
 }
 
 /*
- * From the next-case strip, the strip's own label and arrow leave at once, and the new band's type line, proof, and
- * screens wait until its title and summary have nearly arrived, so the travelling copy never lands on top of them.
+ * The plate itself: solid colour (see BandPlate) whose corners square off as it fills the window. What was on it leaves
+ * at once, and the opening's text arrives when the name and picture have nearly landed, so nothing crosses over.
  */
-html:active-view-transition-type(case-next)::view-transition-old(.band) {
+::view-transition-image-pair(.band) {
+  overflow: clip;
+}
+
+html:active-view-transition-type(case-open)::view-transition-image-pair(.band) {
+  animation: var(--vt-duration) var(--vt-ease) both vt-square-off;
+}
+
+::view-transition-old(.band) {
   animation: 140ms ease both vt-fade-out;
 }
 
-html:active-view-transition-type(case-next)::view-transition-new(.band) {
+::view-transition-new(.band) {
   animation: 300ms ease 240ms both vt-fade-in;
+}
+
+@keyframes vt-square-off {
+  from {
+    border-radius: 20px;
+  }
 }
 
 @keyframes vt-fade-out {

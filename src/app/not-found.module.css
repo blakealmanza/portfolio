@@ -14,11 +14,11 @@
 .header {
   display: flex;
   align-items: center;
-  min-height: 88px;
+  min-height: var(--header-height);
 }
 
 .brand {
-  composes: bodyStrong from "../styles/type.module.css";
+  font-weight: 500;
 }
 
 .content {
@@ -30,13 +30,16 @@
 }
 
 .title {
-  composes: hero from "../styles/type.module.css";
+  font-size: clamp(3.25rem, 8.6vw, 6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
   max-width: 14ch;
   text-wrap: balance;
 }
 
 .description {
-  composes: large from "../styles/type.module.css";
+  composes: prose from "../styles/type.module.css";
   max-width: 52ch;
   margin-top: 28px;
   color: var(--muted);
@@ -59,7 +62,7 @@
 }
 
 .primaryLink {
-  composes: bodyStrong from "../styles/type.module.css";
+  font-weight: 500;
 }
 
 .textLink {
