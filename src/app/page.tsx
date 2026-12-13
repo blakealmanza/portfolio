@@ -1,5 +1,5 @@
 import { ArrowIcon } from "@/components/Icons";
-import { ProjectSection } from "@/components/ProjectSection";
+import { ProjectTile } from "@/components/ProjectTile";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeChrome } from "@/components/ThemeChrome";
 import { contact, site } from "@/config/site";
@@ -17,67 +17,53 @@ function ExternalLink({ href, label, children }: { href: string; label: string; 
 
 export default function Home() {
   return (
-    <main id="top" className={styles.page}>
+    <main id="top" className={styles.page} data-chrome>
       <a className={styles.skipLink} href="#work">Skip to work</a>
       <ThemeChrome selector="[data-chrome]" />
 
       <SiteHeader home />
 
-      <section className={styles.intro} aria-labelledby="intro-title">
-        <div className={styles.introInner}>
-          <h1 id="intro-title" className={styles.statement}>
-            <span className={styles.statementLine}>I design interfaces</span>{" "}
-            <span className={styles.statementLine}>and build them.</span>
-          </h1>
-        </div>
+      <section className={styles.intro}>
+        <h1 className={styles.statement}>
+          <span>I design and code </span>
+          <span>software that </span>
+          <span>feels obvious.</span>
+        </h1>
       </section>
 
       <section id="work" className={styles.work} aria-label="Selected work">
-        {projects.map((project, index) => (
-          <ProjectSection key={project.slug} project={project} priority={index === 0} />
-        ))}
+        <div className={styles.grid}>
+          {projects.map((project, index) => (
+            <ProjectTile key={project.slug} project={project} priority={index < 2} />
+          ))}
+        </div>
       </section>
 
       <section id="about" className={styles.about} aria-labelledby="about-title">
-        <h2 id="about-title" className={styles.sectionTitle}>About</h2>
-        <div className={styles.aboutBody}>
-          <p className={styles.aboutLead}>
-            Most of my work starts with a real annoyance, like a clunky school portal, a spreadsheet nobody trusts, or event schedules scattered across three websites. I design the fix and build it until people actually use it.
-          </p>
-          <dl className={styles.facts}>
-            <div>
-              <dt>Looking for</dt>
-              <dd>Full-time product design and design engineering roles. Taking select freelance projects.</dd>
-            </div>
-            <div>
-              <dt>Education</dt>
-              <dd>Grand Canyon University, Honors College · B.S. Software Development, expected Apr. 2027</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section id="contact" className={styles.contact} aria-labelledby="contact-title">
-        <h2 id="contact-title" className={styles.sectionTitle}>Contact</h2>
-        <div className={styles.contactBody}>
-          <a className={styles.contactEmail} href={`mailto:${contact.email}`}>
-            <span>{contact.email}</span>
-            <ArrowIcon />
-          </a>
-          <div className={styles.contactLinks}>
-            <a href={contact.phone.href}>
-              {contact.phone.display}
-              <ArrowIcon size={13} />
-            </a>
-            <ExternalLink href={contact.linkedin} label="LinkedIn">LinkedIn</ExternalLink>
-            <ExternalLink href={contact.github} label="GitHub">GitHub</ExternalLink>
-            <ExternalLink href={site.resumeHref} label="Resume (PDF)">Resume</ExternalLink>
+        <h2 id="about-title" className={styles.hidden}>About</h2>
+        <p className={styles.lead}>
+          Most of my work starts with a real annoyance, like a clunky school portal, a spreadsheet nobody trusts, or event schedules scattered across three websites. I design the fix and build it.
+        </p>
+        <div className={styles.facts}>
+          <div>
+            <h3 className={styles.factTitle}>Looking for</h3>
+            <p>Full-time engineering, design, and technical project roles. Taking select freelance projects.</p>
+          </div>
+          <div>
+            <h3 className={styles.factTitle}>Education</h3>
+            <p>Grand Canyon University, Honors College. B.S. Software Development, expected Apr. 2027.</p>
+          </div>
+          <div id="contact">
+            <h3 className={styles.factTitle}>Contact</h3>
+            <ul className={styles.contact}>
+              <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+              <li><a href={contact.phone.href}>{contact.phone.display}</a></li>
+              <li><ExternalLink href={site.resumeHref} label="Resume (PDF)">Resume</ExternalLink></li>
+              <li><ExternalLink href={contact.linkedin} label="LinkedIn">LinkedIn</ExternalLink></li>
+              <li><ExternalLink href={contact.github} label="GitHub">GitHub</ExternalLink></li>
+            </ul>
           </div>
         </div>
-        <a className={styles.backToTop} href="#top">
-          Back to top
-          <ArrowIcon direction="up" size={13} />
-        </a>
       </section>
     </main>
   );
