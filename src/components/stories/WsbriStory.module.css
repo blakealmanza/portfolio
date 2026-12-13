@@ -1,0 +1,62 @@
+.listings {
+  display: grid;
+  gap: clamp(16px, 2.1vw, 30px);
+}
+
+/* Each listing is set in its own site's type, to show how differently one race gets written. */
+.listing {
+  padding: 18px 22px;
+  border-radius: 10px;
+}
+
+.listing p:first-child {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.listing p:last-child {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.merge {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: var(--step-gap);
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.merge path {
+  vector-effect: non-scaling-stroke;
+}
+
+.approved {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.dates {
+  width: min(100%, 480px);
+  justify-self: center;
+}
+
+.email {
+  width: min(100%, 560px);
+}
+
+@media (max-width: 900px) {
+  .merge {
+    display: none;
+  }
+
+  .dates {
+    justify-self: start;
+  }
+}
