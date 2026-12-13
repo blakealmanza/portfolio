@@ -1,0 +1,225 @@
+.sale {
+  display: grid;
+  gap: 24px;
+}
+
+/* One bar, split by what each part takes. Every label sits under its own share. */
+.shares {
+  display: grid;
+  grid-template-columns: var(--shares);
+  gap: 4px;
+  list-style: none;
+}
+
+.bar {
+  display: block;
+  height: clamp(72px, 8.4vw, 120px);
+  margin-bottom: 16px;
+  background: var(--color);
+}
+
+.shares li:first-child .bar {
+  border-radius: 16px 0 0 16px;
+}
+
+.shares li:last-child .bar {
+  border-radius: 0 16px 16px 0;
+}
+
+.amount {
+  composes: sub from "../../styles/type.module.css";
+  display: block;
+}
+
+.part {
+  color: var(--muted);
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: minmax(0, 862fr) minmax(0, 434fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  gap: 0 48px;
+}
+
+.channels > :first-child {
+  grid-row: 2;
+}
+
+.ledger {
+  grid-row: 3;
+  margin-top: clamp(32px, 3.9vw, 56px);
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ledger thead th {
+  padding-bottom: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.ledger tbody th,
+.ledger td {
+  padding: clamp(16px, 1.53vw, 22px) 12px clamp(16px, 1.53vw, 22px) 0;
+  vertical-align: baseline;
+  border-top: 1px solid var(--line);
+}
+
+.price {
+  composes: figure from "../../styles/type.module.css";
+}
+
+.channels .pricing {
+  --w: clamp(220px, 22.9vw, 330px);
+
+  grid-row: 1 / -1;
+  grid-column: 2;
+  align-self: center;
+  justify-self: center;
+}
+
+div.report {
+  width: min(100%, 765px);
+  justify-self: center;
+  border-radius: 8px;
+}
+
+.impossible {
+  width: 100%;
+}
+
+.impossible p:first-child {
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.split {
+  height: 64px;
+  margin: 12px 0 16px;
+  background: linear-gradient(to right, #13201a calc(70% - 2px), transparent 0 calc(70% + 2px), #a1e6c3 0);
+  border-radius: 10px;
+}
+
+/* The foot of a phone, hanging from the top of the panel. */
+div.tabBar {
+  align-items: flex-start;
+  padding-top: 0;
+}
+
+.phoneFoot {
+  width: min(100%, 329px);
+  padding: 0 11px 11px;
+  background: #0b0b0c;
+  border-radius: 0 0 50px 50px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.19);
+}
+
+.phoneFoot img {
+  width: 100%;
+  height: auto;
+  border-radius: 0 0 40px 40px;
+}
+
+@media (max-width: 900px) {
+  /* Too narrow for a label under the smallest share, so each gets a line of its own. */
+  .shares {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 92px;
+    position: relative;
+  }
+
+  .shares li {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .shares li::before {
+    content: "";
+    order: 1;
+    width: 14px;
+    height: 14px;
+    background: var(--color);
+    border-radius: 4px;
+  }
+
+  .amount {
+    margin-left: auto;
+    order: -1;
+    font-size: var(--text-item);
+  }
+
+  .bar {
+    position: absolute;
+    top: 0;
+    left: var(--start);
+    width: calc(var(--share) - 3px);
+    height: 72px;
+    margin: 0;
+  }
+
+  .shares li:last-child .bar {
+    width: var(--share);
+  }
+
+  .channels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .channels > :first-child,
+  .ledger,
+  .channels .pricing {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .channels .pricing {
+    margin-top: 48px;
+  }
+
+  div.tabBar {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .long {
+    display: none;
+  }
+
+  .ledger tbody th {
+    max-width: 8.5em;
+  }
+
+  .price {
+    font-size: var(--text-sub);
+  }
+}
+
+@media (max-width: 380px) {
+  .ledger tbody th,
+  .ledger td {
+    padding-right: 8px;
+  }
+
+  .ledger tbody th {
+    max-width: 6.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .price {
+    font-size: var(--text-item);
+  }
+}
