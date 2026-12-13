@@ -1,0 +1,59 @@
+/* The story itself runs off the bottom of the band, as if it carries on. */
+section.choose {
+  --bg: #0c3a4d;
+  --ink: #fff;
+  --soft: #b9d3db;
+
+  padding: clamp(64px, 6.7vw, 96px) 0 0;
+}
+
+.choose > div {
+  display: grid;
+  gap: 24px;
+  width: min(var(--rail), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.choose .passage {
+  border-radius: 0;
+}
+
+.rocket {
+  position: relative;
+  aspect-ratio: 700 / 440;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.rocket video {
+  position: absolute;
+  top: -18.2%;
+  left: -20.7%;
+  width: 141.4%;
+  max-width: none;
+  height: auto;
+}
+
+div.settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 32px);
+  align-items: start;
+  padding-inline: clamp(20px, 2.2vw, 32px);
+}
+
+.settings img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  div.settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings > div {
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+}
