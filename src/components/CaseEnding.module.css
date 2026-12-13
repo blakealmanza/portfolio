@@ -1,0 +1,175 @@
+/* The next project, edge to edge in its own colour, then a slim footer on white that closes the page. */
+
+.band {
+  display: block;
+  /* Keeps the picture's shadow off the white below. */
+  overflow: clip;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.inner {
+  /* The picture is always whole, so it is held by the band's height as well as its width. */
+  --max-height: clamp(260px, 29.2vw, 420px);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  width: min(var(--rail), 100% - 2 * var(--gutter));
+  min-height: clamp(320px, 36.1vw, 520px);
+  margin-inline: auto;
+  padding-block: clamp(30px, 3.4vw, 50px);
+}
+
+.label {
+  display: block;
+  font-weight: 500;
+}
+
+.name {
+  display: block;
+  margin: 20px 0 18px -0.04em;
+  font-size: clamp(3.25rem, 6.4vw, 6.25rem);
+  line-height: 1;
+}
+
+.kind {
+  composes: opening from "../styles/type.module.css";
+  display: block;
+}
+
+.media {
+  container-type: inline-size;
+}
+
+.shots {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.shot {
+  --w: min(100cqw, var(--max-height) * var(--ratio), 760px);
+
+  view-transition-group: nearest;
+  transition: scale 350ms var(--ease-out);
+}
+
+.phones {
+  gap: min(32px, 6cqw);
+}
+
+.phones .shot {
+  --w: min(47cqw, var(--max-height) / 2.06);
+}
+
+.footer {
+  display: flex;
+  gap: 48px;
+  justify-content: space-between;
+  width: min(var(--rail), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(40px, 4.5vw, 64px) 0 clamp(40px, 5vw, 72px);
+}
+
+.title {
+  composes: section from "../styles/type.module.css";
+  flex: none;
+}
+
+.links {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 9fr repeat(3, 4fr);
+  gap: 24px;
+  max-width: 912px;
+  list-style: none;
+}
+
+.links li {
+  border-top: 1px solid var(--line);
+}
+
+.link {
+  composes: prose from "../styles/type.module.css";
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration-color: currentcolor;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .band:hover .shot {
+    scale: 1.015;
+  }
+}
+
+.band:active .shot {
+  scale: 0.995;
+}
+
+@media (max-width: 1100px) {
+  .footer {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .links {
+    flex: none;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .inner {
+    --max-height: none;
+
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    min-height: 0;
+    padding-block: 32px;
+  }
+
+  .name {
+    margin-block: 14px 12px;
+    font-size: min(16.4vw, 4.5rem);
+  }
+
+  .shot {
+    --w: 100cqw;
+  }
+
+  .phones {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .phones .shot {
+    --w: 47cqw;
+  }
+
+  .footer {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .link {
+    min-height: 52px;
+  }
+}
