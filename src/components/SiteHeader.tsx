@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ViewTransition, type ReactNode } from "react";
 import { site } from "@/config/site";
-import { ArrowIcon } from "./Icons";
 import styles from "./SiteHeader.module.css";
 import { leaveTypes } from "./transitions";
 
@@ -21,7 +20,7 @@ function NavLink({ home, href, className, children }: NavLinkProps) {
 }
 
 /**
- * The sticky header shared by every page. It wears the theme of the band beneath it (see ThemeChrome)
+ * The sticky header shared by every page. It wears the colour of the section beneath it (see ThemeChrome)
  * and holds still through page transitions. On the homepage its links are in-page anchors; elsewhere they lead home first.
  */
 export function SiteHeader({ home = false }: { home?: boolean }) {
@@ -36,13 +35,8 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
             {site.name}
           </NavLink>
           <nav className={styles.nav} aria-label="Main">
-            <NavLink home={home} href={`${base}#work`}>Work</NavLink>
-            <NavLink home={home} className={styles.navAbout} href={`${base}#about`}>About</NavLink>
-            <a href={site.resumeHref} target="_blank" rel="noreferrer" aria-label="Resume (PDF, opens in a new tab)">
-              Resume
-              <ArrowIcon direction="up-right" size={13} />
-            </a>
-            <NavLink home={home} href={`${base}#contact`}>Contact</NavLink>
+            <a href={site.resumeHref} target="_blank" rel="noreferrer" aria-label="Resume (PDF, opens in a new tab)">Resume</a>
+            <NavLink home={home} href={`${base}#about`}>About</NavLink>
           </nav>
         </div>
       </header>

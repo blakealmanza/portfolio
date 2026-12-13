@@ -1,4 +1,4 @@
-/* Header: sticky, wears the theme of the band beneath it, and stays anchored while pages change. */
+/* Header: sticky, wears the colour of the section beneath it, and stays anchored while pages change. */
 
 .header {
   position: sticky;
@@ -15,12 +15,12 @@
  * A new page's header must already wear its theme when the browser snapshots it, so the colour change is carried by
  * the view transition's crossfade rather than a CSS transition that would start from the old page's colour.
  */
-:global(html:active-view-transition) .header,
-:global(html:active-view-transition) .nav {
+:global(html:active-view-transition) .header {
   transition: none;
 }
 
 .inner {
+  font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -30,14 +30,14 @@
 }
 
 .brand {
-  composes: bodyStrong from "../styles/type.module.css";
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .nav {
   display: flex;
-  gap: clamp(20px, 3vw, 36px);
-  color: var(--chrome-muted, var(--muted));
-  transition: color 500ms var(--ease-out);
+  gap: 28px;
 }
 
 .nav a {
@@ -45,25 +45,23 @@
   align-items: center;
   gap: 4px;
   min-height: 44px;
-  transition: color 200ms ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms ease;
 }
 
 .nav a:hover {
-  color: var(--chrome-ink, var(--ink));
+  text-decoration-color: currentColor;
 }
 
 .header :focus-visible {
-  outline-color: var(--chrome-accent, var(--ink));
+  outline-color: var(--chrome-ink, var(--ink));
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .nav {
     gap: 20px;
-    font-size: var(--text-small);
-  }
-
-  /* Keep the project index and hiring actions visible on phones. */
-  .nav .navAbout {
-    display: none;
   }
 }

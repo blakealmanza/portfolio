@@ -2,7 +2,7 @@
 
 import { useLayoutEffect } from "react";
 
-const chromeVars = ["--bg", "--ink", "--muted", "--accent"] as const;
+const chromeVars = ["--bg", "--ink"] as const;
 
 /**
  * Hands the sticky header, scrollbar, and text selection to whichever themed section sits under the header.
@@ -24,7 +24,8 @@ export function ThemeChrome({ selector, pinFirstAtTop = false }: { selector: str
       frame = 0;
       // Switch when a band's top reaches the header itself, with no visible strip between themes.
       const line = header?.getBoundingClientRect().bottom ?? 0;
-      const active = sections.find((section) => {
+      // The last match wins, so a coloured section inside a page takes over from the page around it.
+      const active = sections.findLast((section) => {
         const { top, bottom } = section.getBoundingClientRect();
         return top <= line && bottom > line;
       });
@@ -35,13 +36,11 @@ export function ThemeChrome({ selector, pinFirstAtTop = false }: { selector: str
 
       if (!next) {
         chromeVars.forEach((name) => root.style.removeProperty(`--chrome-${name.slice(2)}`));
-        root.style.removeProperty("color-scheme");
         return;
       }
 
       const theme = getComputedStyle(next);
       chromeVars.forEach((name) => root.style.setProperty(`--chrome-${name.slice(2)}`, theme.getPropertyValue(name)));
-      root.style.setProperty("color-scheme", next.dataset.scheme ?? "dark");
     };
 
     const schedule = () => {
