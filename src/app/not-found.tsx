@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowIcon } from "@/components/Icons";
+import { ArrowIcon } from "@/components/primitives";
 import { site } from "@/config/site";
 import styles from "./not-found.module.css";
 

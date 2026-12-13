@@ -1,0 +1,6 @@
+@layer primitives {
+  .statement {
+    max-width: 24em;
+    text-wrap: pretty;
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * The case study's body: white, in the portfolio's own type, with the product's screens set large.
+ * Copy sits above a picture, or beside it. It only goes below when the picture is short enough for both to fit on screen.
+ */
+.story {
+  --story-top: clamp(72px, 9.7vw, 140px);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding: var(--story-top) 0 var(--section-gap);
+}

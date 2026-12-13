@@ -28,7 +28,7 @@ Project colors are one family: about the same lightness and strength, with only 
 
 ## Type
 
-Host Grotesk everywhere. A project's own typeface is used only for its name, never for anything else. Sizes are the `--text-*` tokens in `globals.css`, used through `src/styles/type.module.css`.
+Host Grotesk everywhere. A project's own typeface is used only for its name, never for anything else. Sizes are the `--text-*` tokens in `tokens.css`, used through `src/styles/type.module.css`.
 
 ## Layout
 
@@ -41,12 +41,15 @@ Host Grotesk everywhere. A project's own typeface is used only for its name, nev
 
 ## Motion
 
-- Opening a project: the tile's color grows into the opening, and its name and picture travel with it (`globals.css`, `transitions.ts`). Check it in Safari as well as Chrome.
+- Opening a project: the tile's color grows into the opening, and its name and picture travel with it (`transitions.css`, `transitions.ts`). Check it in Safari as well as Chrome.
 - The header takes the color of the section under it.
 - The headline does not animate. Everything respects reduced motion.
 
-## Where things live
+## Building blocks
 
-- `src/content/projects.ts`: each project's text, color, tile and opening pictures.
-- `ProjectTile`, `ProjectOpening`, `CaseEnding`: the three places a project appears in its color.
-- `stories/`: one composed case study per project, built from the shared `StoryParts`. The problem statement comes first or second; the order after that is the project’s own.
+- `components/primitives/`: `Card` (panel, white, outline or dashed), `Grid`, `Split`, `Stack`, `Container`, `StoryCopy`, `Statement`, `ItemLabel`, `Captioned`, `Reveal`.
+- `components/sections/`: `Section`, `Beside`, `Band`, `Pair`, `Choices`, `Figures`, `Steps`, `Annotated`, `Tabs`.
+- `components/media/`: `Screen` for a screenshot or a crop of one, `Phone`, `ShotFrame`, `LoopVideo`.
+- `components/project/`: the three places a project appears in its color, which are its tile, its opening and the next-project band.
+
+Each case study is composed from these in its own order. The problem statement comes first or second; the order after that is the project’s own. The README says where each kind of change goes.

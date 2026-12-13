@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseEnding } from "@/components/CaseEnding";
-import { ProjectOpening } from "@/components/ProjectOpening";
-import { SiteHeader } from "@/components/SiteHeader";
-import { stories } from "@/components/stories";
-import styles from "@/components/Story.module.css";
-import { ThemeChrome } from "@/components/ThemeChrome";
+import { Container } from "@/components/primitives";
+import { NextProject } from "@/components/project/NextProject";
+import { ProjectOpening } from "@/components/project/ProjectOpening";
+import { Page } from "@/components/site/Page";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { site } from "@/config/site";
-import { projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/metadata";
+import { getProject, nextProject, projectPath, projects } from "@/projects";
+import { stories } from "@/projects/stories";
+import styles from "./page.module.css";
 
 export const dynamicParams = false;
 
@@ -18,35 +20,26 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+  const project = getProject((await params).slug);
   if (!project) return {};
 
-  return {
-    title: `${project.title} | ${site.name}`,
-    description: project.summary,
-    alternates: site.url ? { canonical: `/projects/${project.slug}` } : undefined,
-  };
+  return pageMetadata({ title: `${project.title} | ${site.name}`, description: project.summary, path: projectPath(project) });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
-  const { slug } = await params;
-  const index = projects.findIndex((item) => item.slug === slug);
-  if (index === -1) notFound();
+  const project = getProject((await params).slug);
+  if (!project) notFound();
 
-  const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
   const Story = stories[project.slug];
 
   return (
-    <main className={styles.page} data-case-study data-chrome>
-      <SiteHeader />
-      <ThemeChrome selector="[data-chrome]" pinFirstAtTop />
+    <Page>
       <ProjectOpening project={project} />
-      <div className={styles.story}>
+      <Container className={styles.story}>
         <Story />
-      </div>
-      <CaseEnding next={next} />
-    </main>
+      </Container>
+      <NextProject project={nextProject(project)} />
+      <SiteFooter />
+    </Page>
   );
 }

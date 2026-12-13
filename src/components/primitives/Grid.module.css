@@ -1,0 +1,24 @@
+@layer primitives {
+  .grid {
+    display: grid;
+    grid-template-columns: var(--grid-columns);
+    gap: clamp(24px, 2.8vw, 40px) var(--gap);
+  }
+
+  .ruled > * {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 900px) {
+    .tablet {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .phone {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,0 +1,8 @@
+@layer sections {
+  .label {
+    max-width: 24em;
+    margin-top: 4px;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+}

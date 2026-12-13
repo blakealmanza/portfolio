@@ -1,68 +1,71 @@
 /*
- * The site's text styles. Every piece of text uses one of these, composed into its own class:
- *   composes: small from "../styles/type.module.css";   (a relative path; the @/ alias doesn't resolve in composes)
- * Sizes come from the --text-* tokens in globals.css, so a responsive change to a size happens there, once.
+ * The site's text styles. Every piece of text uses one of these.
+ * In a page's or project's CSS, compose it:   composes: small from "../styles/type.module.css";   (a relative path)
+ * In a shared component, whose CSS is in a layer, composes isn't allowed: add the class in the component instead.
+ * Sizes come from the --text-* tokens in tokens.css, so a responsive change to a size happens there, once.
  * Colour is not part of a style. Project names are the one exception: they set their own face and size.
  */
 
-/* Numbers and one-word facts, set large. */
-.figure {
-  font-size: var(--text-figure);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
+@layer type {
+  /* Numbers and one-word facts, set large. */
+  .figure {
+    font-size: var(--text-figure);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
 
-/* The paragraph a page opens its argument with. */
-.statement {
-  font-size: var(--text-statement);
-  font-weight: 500;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-}
+  /* The paragraph a page opens its argument with. */
+  .statement {
+    font-size: var(--text-statement);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
 
-/* Section titles. */
-.section {
-  font-size: var(--text-section);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
+  /* Section titles. */
+  .section {
+    font-size: var(--text-section);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
 
-/* Titles under a picture that shares its row. */
-.sub {
-  font-size: var(--text-sub);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
+  /* Titles under a picture that shares its row. */
+  .sub {
+    font-size: var(--text-sub);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
 
-/* Titles of short items in a list or row. */
-.item {
-  font-size: var(--text-item);
-  font-weight: 600;
-  line-height: 1.28;
-  letter-spacing: -0.01em;
-}
+  /* Titles of short items in a list or row. */
+  .item {
+    font-size: var(--text-item);
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
 
-/* A project's one-line description at the top of its case study. */
-.opening {
-  font-size: var(--text-opening);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-}
+  /* A project's one-line description at the top of its case study. */
+  .opening {
+    font-size: var(--text-opening);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
 
-/* Copy beside or under a section title. */
-.prose {
-  font-size: var(--text-prose);
-  font-weight: 400;
-  line-height: 1.5;
-}
+  /* Copy beside or under a section title. */
+  .prose {
+    font-size: var(--text-prose);
+    font-weight: 400;
+    line-height: 1.5;
+  }
 
-/* Captions and the small print beneath a label. */
-.small {
-  font-size: var(--text-small);
-  font-weight: 400;
-  line-height: 1.45;
+  /* Captions and the small print beneath a label. */
+  .small {
+    font-size: var(--text-small);
+    font-weight: 400;
+    line-height: 1.45;
+  }
 }

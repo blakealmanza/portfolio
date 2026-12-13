@@ -14,3 +14,10 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/blakealmanza",
   github: "https://github.com/blakealmanza",
 };
+
+/** The places to find me that open in a new tab. `name` is the fuller one, for screen readers. */
+export const profileLinks = [
+  { label: "Resume", name: "Resume (PDF)", href: site.resumeHref },
+  { label: "LinkedIn", name: "LinkedIn", href: contact.linkedin },
+  { label: "GitHub", name: "GitHub", href: contact.github },
+];

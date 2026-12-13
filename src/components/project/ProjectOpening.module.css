@@ -1,0 +1,87 @@
+/*
+ * The opening fills the window under the header. Copy is one group, centred on the picture, because the products differ
+ * so much in height. The picture is always whole: it shrinks with the window's height as well as its width.
+ */
+
+.opening {
+  display: flex;
+  min-height: clamp(520px, 100svh - var(--header-height), 1200px);
+  padding: 24px 0 56px;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 432fr) minmax(0, 864fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.name {
+  margin-left: -0.04em;
+  font-size: clamp(3.5rem, 6.4vw, 6.25rem);
+  font-weight: inherit;
+  line-height: 1;
+}
+
+.summary {
+  composes: opening from "../../styles/type.module.css";
+  max-width: 388px;
+  margin-top: 28px;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transition: text-underline-offset 200ms var(--ease-out);
+}
+
+.links a:hover {
+  text-underline-offset: 8px;
+}
+
+.shots {
+  --max-height: calc(clamp(520px, 100svh - var(--header-height), 1200px) - 80px);
+  --phone-width: 39.6cqw;
+  --phone-gap: 5.5cqw;
+}
+
+@media (max-width: 900px) {
+  .opening {
+    min-height: 0;
+    padding: 32px 0 var(--gutter);
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .name {
+    font-size: min(24.6vw, 168vw / var(--longest), 8rem);
+  }
+
+  .summary {
+    max-width: 34ch;
+    margin-top: 24px;
+  }
+
+  /* Only the width holds the pictures now. */
+  .shots {
+    --max-height: 9999px;
+    --phone-width: 47cqw;
+    --phone-gap: 0;
+    --phone-align: space-between;
+  }
+}

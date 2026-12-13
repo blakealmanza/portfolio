@@ -1,0 +1,31 @@
+.rocket {
+  position: relative;
+  aspect-ratio: 700 / 440;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.rocket video {
+  position: absolute;
+  top: -18.2%;
+  left: -20.7%;
+  width: 141.4%;
+  max-width: none;
+  height: auto;
+}
+
+.settings {
+  padding-inline: clamp(20px, 2.2vw, 32px);
+}
+
+.settingsGrid {
+  gap: clamp(20px, 2.2vw, 32px);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .settingsGrid > div {
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+}

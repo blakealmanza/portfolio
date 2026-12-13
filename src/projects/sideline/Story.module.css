@@ -1,0 +1,97 @@
+.delay {
+  display: grid;
+  gap: clamp(40px, 3.9vw, 56px);
+  padding-block: 16px;
+}
+
+.source {
+  font-weight: 600;
+}
+
+/* Both lines share one scale, so the same play lands further right on the one that runs behind. */
+.line {
+  position: relative;
+  height: 60px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.line::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: rgb(15 15 16 / 0.2);
+}
+
+.line li {
+  position: absolute;
+  top: 24px;
+  left: var(--at);
+  white-space: nowrap;
+}
+
+.line li::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+.line li:last-child::before {
+  background: #2f7bea;
+}
+
+.settings {
+  width: min(100%, 420px);
+}
+
+.settings img {
+  border-radius: 14px;
+}
+
+/* Never blown up past its own size. */
+.scoreBar {
+  max-width: 1020px;
+}
+
+/* The window starts inside the panel and runs off its right and bottom edges. */
+.corner {
+  flex: none;
+  width: calc(100% + clamp(20px, 2.8vw, 40px));
+}
+
+.corner > div {
+  border-radius: 12px 0 0;
+}
+
+.reason {
+  composes: prose from "../../styles/type.module.css";
+  padding: 14px 22px;
+  font-weight: 500;
+  color: #f3f4f6;
+  background: #0b0b0d;
+  border-radius: 28px;
+}
+
+@media (max-width: 640px) {
+  /* No room for three names: the middle play keeps its dot, and the last name ends under its own. */
+  .line li:nth-child(2) {
+    font-size: 0;
+  }
+
+  .line li:last-child {
+    transform: translateX(calc(-100% + 16px));
+  }
+
+  .line li:last-child::before {
+    right: 0;
+    left: auto;
+  }
+}

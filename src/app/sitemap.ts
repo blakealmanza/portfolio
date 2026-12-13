@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
-import { projects } from "@/content/projects";
+import { projectPath, projects } from "@/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!site.url) return [];
@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, lastModified: now, changeFrequency: "monthly", priority: 1 },
     ...projects.map((project) => ({
-      url: `${site.url}/projects/${project.slug}`,
+      url: `${site.url}${projectPath(project)}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,

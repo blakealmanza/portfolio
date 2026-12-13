@@ -1,0 +1,75 @@
+/* Stops joined by a line, each with its picture centred on that line and its labels underneath. */
+@layer sections {
+  .steps {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: var(--columns);
+    gap: clamp(32px, 3.6vw, 52px) var(--step-gap);
+    align-items: stretch;
+    padding-block: clamp(40px, 4.5vw, 64px) clamp(32px, 3.4vw, 48px);
+  }
+
+  .step {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .visual {
+    position: relative;
+    container-type: inline-size;
+    align-self: center;
+  }
+
+  .step + .step .visual::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: var(--step-gap);
+    height: 1.5px;
+    background: var(--ink);
+  }
+
+  .labels {
+    display: flex;
+    gap: 20px;
+  }
+
+  .labels > * {
+    flex: 1;
+  }
+
+  @media (min-width: 901px) {
+    .joins + .step .visual::before {
+      content: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .visual {
+      width: min(100%, 440px);
+      align-self: flex-start;
+    }
+
+    .step + .step .visual::before {
+      top: -56px;
+      right: auto;
+      left: 24px;
+      width: 1.5px;
+      height: 40px;
+    }
+  }
+}

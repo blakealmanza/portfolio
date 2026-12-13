@@ -1,14 +1,8 @@
 # Blake Almanza Portfolio
 
-A single-page portfolio for Blake Almanza, focused on apps, browser extensions, tools, and product experiences.
+A portfolio for Blake Almanza: a homepage grid of projects, each opening into its own case study.
 
-## Stack
-
-- Next.js 16
-- React 19
-- TypeScript
-- CSS Modules
-- `yet-another-react-lightbox` for project media inspection
+Built with Next.js 16, React 19, TypeScript and CSS Modules. [DESIGN.md](DESIGN.md) covers how it should look, and [PRODUCT.md](PRODUCT.md) who it is for.
 
 ## Local development
 
@@ -17,43 +11,43 @@ pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:3000`.
+Check a change with `pnpm typecheck`, `pnpm lint` and `pnpm build`.
 
-## Checks
+Set `NEXT_PUBLIC_SITE_URL` to the real domain when deploying. Canonical URLs and the sitemap need it.
 
-```bash
-pnpm lint
-pnpm build
-```
+## Where to make a change
 
-## Deployment configuration
+| To change | Edit |
+|---|---|
+| A project's text, color, tile or links | `src/projects/<slug>/project.ts` |
+| A project's case study | `src/projects/<slug>/Story.tsx` |
+| The order of projects | `src/projects/index.ts` |
+| A section, in every case study that uses it | `src/components/sections/` |
+| Cards, grids, titles and captions, everywhere | `src/components/primitives/` |
+| How screenshots and phones are drawn | `src/components/media/` |
+| Spacing, corners, shadows, type sizes | `src/styles/tokens.css` |
+| Name, contact details, resume | `src/config/site.ts` |
 
-Set the production site URL before deploying so canonical metadata, `robots.txt`, and `sitemap.xml` use the real domain:
+## Add a project
 
-```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
+1. Make `src/projects/<slug>/` with an `images/` folder.
+2. Add `project.ts`, using `defineProject`. Copy a similar project to start. Images are imported, so their sizes are automatic.
+3. Add `Story.tsx`, exporting `Story`, built from sections. Add `Story.module.css` only if the project needs pieces of its own.
+4. Add the project to the list in `src/projects/index.ts`, where you want it to appear.
+5. Add its story to `src/projects/stories.ts`. The type check fails until you do.
 
-Without this value, the site still renders, but the sitemap returns no entries and no canonical URL is emitted.
+If its name needs a new web font, load that in `src/styles/fonts.ts`.
 
-## Content to replace before launch
+The homepage tile, case study page, next-project link, sitemap and social image all follow from those files.
 
-Project data lives in `src/app/page.tsx`.
+## How components fit together
 
-Replace all temporary values before publishing:
+Stories use sections, primitives and media. Sections are made from primitives and media, which don't depend on anything above them. Lint enforces this.
 
-- `public/example.jpg` and `public/example.mp4` with project-specific screenshots and demos.
-- Project action destinations (`Live site`, `Source`, and `Case study`).
-- Contact email, phone, LinkedIn URL, and GitHub URL.
-- Add a favicon and social sharing image when the final brand assets are available.
+- **One owner per style.** `Card` is the only component that sets a surface's background, corners, shadow and padding. `Grid`, `Split`, `Stack` and `Container` own layout.
+- **Options, not overrides.** If a section needs a new look, add a named option so every project can use it.
+- **Share on the second use.** A piece only one project needs stays in that project's folder.
 
-## Project media
+Shared CSS lives in cascade layers (`src/styles/globals.css`), and a project's own CSS doesn't. So a plain class in `Story.module.css` always wins over a shared component's styles. `composes` doesn't work inside a layer, so shared components add type styles as class names instead.
 
-The homepage presents up to three curated media items per project. Clicking a media tile opens a dynamically loaded lightbox with video support and thumbnails. Keep homepage media focused; use the lightbox for additional proof.
-
-## Navigation behavior
-
-- Main navigation uses shareable hash links such as `#work` and `#contact`.
-- Project index selections use project hashes such as `#better-halo`.
-- Direct project URLs and browser Back/Forward center the corresponding project.
-- Passive scrolling does not change the URL.
+Crops are given in the image file's own pixels: `region={[x, y, width, height]}`. `phone` takes another region, or another picture, for small screens.

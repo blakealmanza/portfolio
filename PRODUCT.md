@@ -20,24 +20,23 @@ An engineer and designer who takes projects from idea to working product: hardwa
 
 ## Operating Context
 
-Visitors often scan quickly on desktop during hiring review, then open a case study or a project’s live site. The site must also read cleanly on mobile, support direct hash URLs to projects, and remain usable with keyboard navigation and reduced-motion preferences.
+Visitors often scan quickly on desktop during hiring review, then open a case study or a project’s live site. The site must also read cleanly on mobile, support direct URLs to case studies, and remain usable with keyboard navigation and reduced-motion preferences.
 
 ## Capabilities and Constraints
 
-- Single-page homepage with `Work`, `About`, `Resume`, and `Contact` navigation. On phones the one-row sticky header shows `Work`, `Resume`, and `Contact`; visitors can reach About by scrolling the homepage.
-- Every project gets an equal full-bleed section, presented in its own product’s real ground, colours, and display typeface, and ordered by strength; there is no featured tier or secondary list.
-- Sections are separated by hard cuts; layouts vary per project to suit its media, but text always keeps to one rail.
-- The sticky header takes on the theme of the section beneath it; the portfolio’s own chrome (intro, About, Contact) stays on the neutral dark ground.
+- A homepage with one plain sentence, a grid of project tiles, and About with contact details. The sticky header shows `Resume` and `About` at every size.
+- Every project is a tile in its own soft color that opens into its case study, ordered by strength. Tiles vary in width to suit their pictures; there is no featured tier or secondary list.
+- The sticky header takes on the color of the section beneath it; the portfolio’s own pages stay white.
 - No scroll-snap or scroll-jacking.
-- Real WebP screenshots, one MP4 demo, and a concept render (labelled as such); media opens in a lightbox.
-- Every project has a case study: a feature walkthrough pairs each piece of copy with the screen or render that shows it, followed by the engineering behind it.
+- Real WebP screenshots, renders from the product’s own model, and one silent MP4 loop. Sample data is labelled as such.
+- Every project has a case study composed from shared sections, in an order that suits its story. Each ends on the next project and a contact footer.
 - Short About section with education, freelance, and certification facts.
-- Contact methods: email, phone, LinkedIn, GitHub, and resume PDF.
+- Contact methods: email, phone, LinkedIn, GitHub, and resume PDF. The case study footer leaves out the phone number.
 - No generic skills grid, carousel, mobile hamburger menu, labels above headings, section numbers, or decorative imagery.
 
 ## Brand Commitments
 
-Clean, professional, and modern on a dark ground. The portfolio itself stays neutral; colour and display type come from the projects’ own themes. Keep it uncluttered: no extra metadata, token readouts, or decorative chrome. Real project proof stays more prominent than interface chrome or personal branding.
+Clean, professional, and modern on white. The portfolio itself stays neutral; color comes from the projects’ tiles, and a project’s own typeface is used only for its name. Keep it uncluttered: no extra metadata, token readouts, or decorative chrome. Real project proof stays more prominent than interface chrome or personal branding.
 
 ## Evidence on Hand
 
@@ -46,7 +45,7 @@ Approved copy and real media exist for eight projects: Better Halo, PriceRight, 
 ## Product Principles
 
 - Put project work before decoration.
-- Show each product as it really looks, in its own theme.
+- Show each product as it really looks.
 - Make credibility scannable in seconds, with depth one click away.
 - Keep the interface calm, precise, and uncluttered.
 - Keep contact direct and easy to find.
@@ -54,4 +53,4 @@ Approved copy and real media exist for eight projects: Better Halo, PriceRight, 
 
 ## Accessibility & Inclusion
 
-Use semantic landmarks and heading hierarchy, visible focus indicators, a keyboard-accessible skip link, logical tab order, descriptive labels for media controls, focus return after closing the lightbox, and accessible names for links that open new tabs. Respect reduced-motion preferences, preserve 44px touch targets for text actions on tablet and phone, keep text contrast at WCAG AA or better on every project theme, and support responsive reading and media layouts across viewport sizes.
+Use semantic landmarks and heading hierarchy, visible focus indicators, a keyboard-accessible skip link, logical tab order, and accessible names for links that open new tabs. Respect reduced-motion preferences, preserve 44px touch targets for text actions on tablet and phone, keep text contrast at WCAG AA or better on every project theme, and support responsive reading and media layouts across viewport sizes.
