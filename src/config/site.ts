@@ -1,9 +1,9 @@
 export const site = {
   name: "Blake Almanza",
-  title: "Blake Almanza | Designer & Developer",
-  role: "Designer & Developer",
+  title: "Blake Almanza | Engineer & Designer",
+  role: "Engineer & Designer",
   description:
-    "Blake Almanza designs and builds browser extensions, mobile apps, and the systems behind them.",
+    "Blake Almanza designs and builds software, hardware, and the systems behind them.",
   url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, ""),
   resumeHref: "/Blake_Almanza_Resume.pdf",
 };

@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Primary users are design leads, hiring managers, and recruiters filling frontend and design-focused roles. They arrive with limited time and need to see, within seconds, that Blake designs interfaces and builds them at a high level. Freelance clients are a secondary audience: small businesses and organizations judging whether Blake can design and ship their site or product.
+Primary users are hiring managers, engineering and design leads, and recruiters filling software, hardware/CAD, design, and technical project roles. They arrive with limited time and need to see, within seconds, that Blake designs things and builds them end to end, from circuit boards and firmware to the apps people use. Freelance clients are a secondary audience: small businesses and organizations judging whether Blake can design and ship their site or product.
 
 ## Product Purpose
 
@@ -16,7 +16,7 @@ The portfolio presents Blake Almanza’s design and frontend work, lets visitors
 
 ## Positioning
 
-A designer and developer who takes products from brand and interface design through to the code that ships them. The work leads, shown as each product really looks; concise context explains the problem, design and build choices, and scope without generic résumé filler.
+An engineer and designer who takes projects from idea to working product: hardware and CAD, firmware, backends, and the interfaces people use. The work leads, shown as each product really looks; concise context explains the problem, design and build choices, and scope without generic résumé filler.
 
 ## Operating Context
 
@@ -30,7 +30,7 @@ Visitors often scan quickly on desktop during hiring review, then open a case st
 - The sticky header takes on the theme of the section beneath it; the portfolio’s own chrome (intro, About, Contact) stays on the neutral dark ground.
 - No scroll-snap or scroll-jacking.
 - Real WebP screenshots, one MP4 demo, and a concept render (labelled as such); media opens in a lightbox.
-- Case studies for Better Halo, PriceRight, and Mosaic; other projects link to their screens, live site, or repository.
+- Every project has a case study: a feature walkthrough pairs each piece of copy with the screen or render that shows it, followed by the engineering behind it.
 - Short About section with education, freelance, and certification facts.
 - Contact methods: email, phone, LinkedIn, GitHub, and resume PDF.
 - No generic skills grid, carousel, mobile hamburger menu, labels above headings, section numbers, or decorative imagery.
