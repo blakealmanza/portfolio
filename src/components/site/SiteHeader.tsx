@@ -38,10 +38,10 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
             {site.name}
           </NavLink>
           <nav className={styles.nav} aria-label="Main">
+            <NavLink home={home} className={link.link} href={`${base}#about`}>About</NavLink>
             <ExternalLink href={site.resumeHref} label="Resume (PDF)">
               Resume
             </ExternalLink>
-            <NavLink home={home} className={link.link} href={`${base}#about`}>About</NavLink>
           </nav>
         </Container>
       </header>

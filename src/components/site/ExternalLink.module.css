@@ -1,0 +1,7 @@
+@layer primitives {
+  .external {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+  }
+}

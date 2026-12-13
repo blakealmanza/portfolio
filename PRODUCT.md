@@ -24,7 +24,7 @@ Visitors often scan quickly on desktop during hiring review, then open a case st
 
 ## Capabilities and Constraints
 
-- A homepage with one plain sentence, a grid of project tiles, and About with contact details. The sticky header shows `Resume` and `About` at every size.
+- A homepage with one plain sentence, a grid of project tiles, and About with contact details. The sticky header shows `About` and `Resume` at every size.
 - Every project is a tile in its own soft color that opens into its case study, ordered by strength. Tiles vary in width to suit their pictures; there is no featured tier or secondary list.
 - The sticky header takes on the color of the section beneath it; the portfolio’s own pages stay white.
 - No scroll-snap or scroll-jacking.
