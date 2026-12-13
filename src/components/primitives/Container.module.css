@@ -1,0 +1,11 @@
+@layer primitives {
+  .page {
+    width: var(--page-width);
+    margin-inline: auto;
+  }
+
+  .window {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+}

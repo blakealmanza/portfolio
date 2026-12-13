@@ -1,0 +1,13 @@
+/* Set only when script is running and motion is welcome. */
+@layer primitives {
+  .reveal[data-reveal] {
+    transition:
+      opacity 450ms var(--ease-out),
+      translate 450ms var(--ease-out);
+  }
+
+  .reveal[data-reveal="waiting"] {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}

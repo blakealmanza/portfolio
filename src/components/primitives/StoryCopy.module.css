@@ -1,0 +1,24 @@
+/* --soft is secondary text on a coloured band; --copy-order lets Split put the copy first on small screens. */
+@layer primitives {
+  .copy {
+    display: flex;
+    flex-direction: column;
+    order: var(--copy-order, 0);
+    gap: 16px;
+    max-width: 760px;
+  }
+
+  .label {
+    font-weight: 600;
+    color: var(--soft, var(--muted));
+  }
+
+  .title {
+    text-wrap: balance;
+  }
+
+  .text {
+    color: var(--soft, var(--muted));
+    text-wrap: pretty;
+  }
+}

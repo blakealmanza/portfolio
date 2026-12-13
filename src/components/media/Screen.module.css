@@ -1,0 +1,23 @@
+@layer media {
+  .screen {
+    width: 100%;
+    height: auto;
+  }
+
+  /* --foot is the bottom corners' own radius, for a screen that runs off the edge it stands on. */
+  .lifted {
+    border-radius: var(--radius-media) var(--radius-media) var(--foot, var(--radius-media)) var(--foot, var(--radius-media));
+    box-shadow: var(--shadow);
+  }
+
+  .crop {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .crop img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+}

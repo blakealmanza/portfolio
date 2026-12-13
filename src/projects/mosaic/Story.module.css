@@ -1,0 +1,107 @@
+.review {
+  padding: 20px 0;
+}
+
+/* Fades the last of its light out before the edge, so no seam shows against the black. */
+.render {
+  width: calc(100% + var(--gutter));
+  max-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  mask-composite: intersect;
+}
+
+.board {
+  display: grid;
+  gap: 20px;
+}
+
+.carrier {
+  mask-image: linear-gradient(to right, transparent, #000 9%), linear-gradient(to bottom, #000 93%, transparent);
+  mask-composite: intersect;
+}
+
+.schematic {
+  padding: clamp(16px, 2.8vw, 40px) clamp(16px, 3.5vw, 50px);
+}
+
+.window {
+  width: min(100%, 608px, 42.2vw);
+  overflow: hidden;
+  background: #e4e2dd;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.windowBar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 34px;
+  padding-left: 14px;
+}
+
+.windowBar span {
+  width: 12px;
+  height: 12px;
+  background: #ff5f57;
+  border-radius: 50%;
+}
+
+.windowBar span:nth-child(2) {
+  background: #febc2e;
+}
+
+.windowBar span:nth-child(3) {
+  background: #28c840;
+}
+
+.checks {
+  width: min(100%, 368px);
+  font-weight: 500;
+}
+
+.checks li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* A touch smaller than other titles, so this one stays on a line. */
+.notification {
+  --text-item: clamp(1.15rem, 1.54vw, 1.38rem);
+}
+
+.cardTitle {
+  composes: item from "../../styles/type.module.css";
+}
+
+.key {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.key svg {
+  flex: none;
+}
+
+.device {
+  --w: 100cqw;
+}
+
+@media (max-width: 900px) {
+  .window {
+    width: min(100%, 608px);
+  }
+
+  .review {
+    padding: 64px 0 32px;
+  }
+
+  .render {
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+  }
+}

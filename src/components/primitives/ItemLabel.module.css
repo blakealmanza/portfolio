@@ -1,0 +1,13 @@
+@layer primitives {
+  .detail {
+    margin-top: 4px;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .paragraph {
+    max-width: 62ch;
+    margin-top: 12px;
+    padding-right: 20px;
+  }
+}

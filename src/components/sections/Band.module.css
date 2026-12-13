@@ -1,0 +1,17 @@
+@layer sections {
+  .band {
+    padding: clamp(64px, 7.8vw, 112px) 0;
+    overflow: hidden;
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  .bleed {
+    padding: clamp(64px, 6.7vw, 96px) 0 0;
+  }
+
+  .stacked {
+    display: grid;
+    gap: 24px;
+  }
+}

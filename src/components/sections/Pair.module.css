@@ -1,0 +1,8 @@
+@layer sections {
+  /* Stacked, each is a section of its own. */
+  @media (max-width: 640px) {
+    .pair {
+      gap: var(--section-gap);
+    }
+  }
+}

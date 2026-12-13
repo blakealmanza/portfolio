@@ -1,0 +1,47 @@
+/* The site's values. A change here reaches every page and every project. */
+
+:root {
+  /* Neutrals. All lean very slightly warm, and none is pure white or black. The social image repeats the first three. */
+  --ground: #fdfcfa;
+  --ink: #131210;
+  --muted: #4c4a46;
+  --line: rgb(19 18 16 / 0.13);
+  --panel: #efede8;
+  --gutter: clamp(16px, 3.34vw, 48px);
+  --rail: 1440px;
+  /* How wide a page's content is: the rail, or the window inside its gutters. */
+  --page-width: min(var(--rail), 100% - 2 * var(--gutter));
+  --gap: 20px;
+  --section-gap: clamp(88px, 11.1vw, 160px);
+  --header-height: 72px;
+
+  /* Surfaces. Card is the only component that should need the panel and card ones. */
+  --radius-panel: 20px;
+  --radius-card: 12px;
+  --radius-media: clamp(10px, 1vw, 14px);
+  --shadow: 0 14px 40px rgb(0 0 0 / 0.12);
+  --panel-padding: clamp(28px, 3.4vw, 48px);
+  --card-padding: clamp(16px, 1.67vw, 24px);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Type sizes, used through the text styles in src/styles/type.module.css. Each was drawn at 1440 and at 390 wide. */
+  --text-figure: clamp(2.25rem, 3.34vw, 3rem);
+  --text-statement: clamp(1.625rem, 3.6vw, 3.25rem);
+  --text-section: clamp(2.125rem, 3.34vw, 3rem);
+  --text-sub: clamp(1.625rem, 2.2vw, 2rem);
+  --text-item: clamp(1.25rem, 1.67vw, 1.5rem);
+  --text-opening: clamp(1.25rem, 1.53vw, 1.375rem);
+  --text-prose: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-height: 56px;
+    --gap: 12px;
+    --radius-panel: 18px;
+    --text-body: 1rem;
+  }
+}

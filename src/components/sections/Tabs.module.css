@@ -1,0 +1,19 @@
+@layer sections {
+  .tabs {
+    display: grid;
+    gap: 16px;
+    width: min(100%, 320px);
+  }
+
+  .tab {
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .detail {
+    display: block;
+    margin-top: 4px;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+}

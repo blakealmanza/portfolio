@@ -1,0 +1,66 @@
+@layer primitives {
+  .panel {
+    background: var(--panel);
+    border-radius: var(--radius-panel);
+  }
+
+  .white {
+    width: 100%;
+    background: var(--ground);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  /* A screenshot on one is pure white, so it takes on the card's colour instead of showing its edges. */
+  .white img {
+    mix-blend-mode: multiply;
+  }
+
+  .outline {
+    background: #f5f3ef;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+  }
+
+  .dashed {
+    width: 100%;
+    color: var(--muted);
+    border: 1.5px dashed rgb(19 18 16 / 0.3);
+    border-radius: var(--radius-card);
+  }
+
+  .none {
+    padding: 0;
+  }
+
+  .small {
+    padding: var(--card-padding);
+  }
+
+  .large {
+    padding: var(--panel-padding);
+  }
+
+  .block {
+    display: block;
+  }
+
+  .center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 5vw, 72px);
+  }
+
+  .rows {
+    padding-block: 11px;
+  }
+
+  .rows > * {
+    padding-block: 14px;
+  }
+
+  .rows > * + * {
+    border-top: 1px solid var(--line);
+  }
+}

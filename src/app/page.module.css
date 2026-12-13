@@ -1,228 +1,127 @@
-.page {
-  min-height: 100vh;
-  background: var(--ground);
-}
-
-/* Portfolio chrome keeps to the rail; the project bands run edge to edge. */
-.intro,
-.about,
-.contact {
-  width: min(var(--rail), 100% - 2 * var(--gutter));
-  margin-inline: auto;
-}
-
-.skipLink {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 30;
-  padding: 10px 14px;
-  color: var(--ground);
-  background: var(--ink);
-  border-radius: 8px;
-  transform: translateY(-160%);
-}
-
-.skipLink:focus-visible {
-  transform: none;
-}
-
-/* Intro: one statement, set large and staggered across the rail. */
-
+/*
+ * The statement takes the first screen, leaving just enough for the first tiles' names to show beneath it. Its size
+ * follows the window's height as well as its width, so that holds on a short laptop screen too.
+ */
 .intro {
   display: flex;
-  min-height: calc(100svh - var(--header-height));
-  padding: clamp(40px, 8vh, 96px) 0 clamp(32px, 5vh, 56px);
-  view-timeline: --intro block;
-}
-
-.introInner {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  min-height: clamp(460px, 100svh - var(--header-height) - 86px, 900px);
+  padding: 40px 0 72px;
 }
 
 .statement {
-  composes: hero from "../styles/type.module.css";
+  margin-left: -0.04em;
+  font-size: clamp(4rem, min(10.42vw, 17.4svh), 10.25rem);
+  font-weight: 600;
+  line-height: 1.013;
+  letter-spacing: -0.02em;
+  word-spacing: -0.03em;
 }
 
-.statementLine {
+.statement span {
   display: block;
+  white-space: nowrap;
 }
-
-.statementLine + .statementLine {
-  text-align: right;
-}
-
-/* Handoff: as the intro scrolls away, its content lags and dims, so the first band slides over it. */
-@supports (animation-timeline: view()) {
-  .introInner {
-    animation: intro-exit linear both;
-    animation-timeline: --intro;
-    animation-range: exit 0% exit 100%;
-  }
-}
-
-@keyframes intro-exit {
-  to {
-    opacity: 0.15;
-    transform: translateY(45svh);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .introInner {
-    animation: none;
-  }
-}
-
-/* Work */
 
 .work {
-  position: relative;
-  z-index: 1;
-  display: grid;
+  container-type: inline-size;
+  scroll-margin-top: calc(var(--header-height) + 8px);
 }
 
-/* About */
-
-.sectionTitle {
-  composes: heading from "../styles/type.module.css";
+.grid {
+  gap: var(--gap);
 }
+
+/* About: how the work starts, the projects that prove it, then who it is and how to reach them. */
 
 .about {
+  /* The right-hand column, shared with the rows above it so the links line up with the project names. */
+  --aside: 435px;
+
+  padding: var(--section-gap) 0 clamp(72px, 8vw, 112px);
+  scroll-margin-top: calc(var(--header-height) - 40px);
+}
+
+.aboutTitle {
+  composes: statement from "../styles/type.module.css";
+  margin-bottom: clamp(40px, 4.5vw, 64px);
+  font-weight: 600;
+}
+
+.closing {
   display: grid;
-  grid-template-columns: minmax(200px, 0.42fr) minmax(0, 1fr);
-  gap: 32px;
-  margin-top: clamp(112px, 16vh, 180px);
+  grid-template-columns: minmax(0, 1fr) var(--aside);
+  gap: var(--gap);
+  margin-top: clamp(48px, 5vw, 72px);
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
-.aboutBody {
-  display: grid;
-  gap: 20px;
-  max-width: 64ch;
+.bio {
+  composes: opening from "../styles/type.module.css";
+  max-width: 33em;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.aboutLead {
-  composes: lead from "../styles/type.module.css";
-  color: var(--ink);
-}
-
-.facts {
-  margin-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.facts div {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.facts dt {
-  color: var(--muted);
-}
-
-/* Contact */
-
-/* Contact continues About on the same two columns: the email, then every other way to reach me directly beneath it. */
 .contact {
-  display: grid;
-  grid-template-columns: minmax(200px, 0.42fr) minmax(0, 1fr);
-  gap: 32px;
-  margin-top: clamp(80px, 12vh, 140px);
-  padding-bottom: clamp(32px, 6vh, 64px);
-  scroll-margin-top: calc(var(--header-height) + 24px);
-}
-
-.contactBody {
-  display: grid;
-  gap: 8px;
-}
-
-.contactEmail {
-  composes: heading from "../styles/type.module.css";
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: 12px;
-  max-width: 100%;
-  min-height: 44px;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 8px;
-  transition: text-decoration-color 200ms ease;
-}
-
-.contactEmail span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.contactEmail:hover,
-.contactEmail:focus-visible {
-  text-decoration-color: var(--ink);
-}
-
-.contactLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 28px;
-  color: var(--muted);
+  column-gap: 24px;
+  align-content: start;
+  /* Lines the first link's text up with the paragraph's first line, inside its taller tap area. */
+  margin-top: -6px;
+  font-size: var(--text-prose);
+  font-weight: 500;
 }
 
-.contactLinks a,
-.backToTop {
+/* Email and phone each take a line; the links to other sites share one. */
+.contact li:nth-child(-n + 2) {
+  flex-basis: 100%;
+}
+
+.contact a {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   min-height: 44px;
-  transition: color 200ms ease;
+  text-decoration-color: var(--line);
 }
 
-.contactLinks a:hover,
-.backToTop:hover {
-  color: var(--ink);
+.contact a:hover {
+  text-decoration-color: currentcolor;
 }
 
-.backToTop {
-  grid-column: 1 / -1;
-  justify-self: end;
-  margin-top: clamp(48px, 8vh, 96px);
-  color: var(--muted);
-}
-
-/* Tablet and phone */
-
-@media (max-width: 900px) {
-  .about,
-  .contact {
-    grid-template-columns: 1fr;
-    gap: 20px;
+@media (max-width: 1100px) {
+  .about {
+    --aside: 360px;
   }
 }
 
-@media (max-width: 560px) {
+/* Phones break the same sentence over five lines. The size is the largest that keeps "that makes" on one. */
+@media (max-width: 640px) {
   .intro {
-    padding: 32px 0 40px;
+    min-height: 0;
+    padding: 68px 0 85px;
   }
 
-  /* The lines wrap to near full width here, so a right-aligned second line reads as a stray indent. */
-  .statementLine + .statementLine {
-    text-align: left;
+  .statement {
+    font-size: calc((100vw - 2 * var(--gutter)) * 0.2);
   }
 
-  .facts div {
-    grid-template-columns: 1fr;
-    gap: 2px;
+  .statement span {
+    display: inline;
+    white-space: normal;
   }
 
-  .backToTop {
-    justify-self: start;
+  .aboutTitle {
+    font-size: clamp(1.625rem, 7.69vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  .closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact {
+    margin-top: 0;
   }
 }

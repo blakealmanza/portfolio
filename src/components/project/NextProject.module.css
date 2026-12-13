@@ -1,0 +1,78 @@
+/* The next project, edge to edge in its own colour. */
+
+.band {
+  display: block;
+  /* Keeps the picture's shadow off the white below. */
+  overflow: clip;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  min-height: clamp(320px, 36.1vw, 520px);
+  padding-block: clamp(30px, 3.4vw, 50px);
+}
+
+.label {
+  display: block;
+  font-weight: 500;
+}
+
+.name {
+  display: block;
+  margin: 20px 0 18px -0.04em;
+  font-size: clamp(3.25rem, 6.4vw, 6.25rem);
+  line-height: 1;
+}
+
+.kind {
+  composes: opening from "../../styles/type.module.css";
+  display: block;
+}
+
+.shots {
+  --max-height: clamp(260px, 29.2vw, 420px);
+  --max-width: 760px;
+  --phone-width: 47cqw;
+  --phone-gap: min(32px, 6cqw);
+}
+
+.shot {
+  transition: scale 350ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .band:hover .shot {
+    scale: 1.015;
+  }
+}
+
+.band:active .shot {
+  scale: 0.995;
+}
+
+@media (max-width: 640px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    min-height: 0;
+    padding-block: 32px;
+  }
+
+  .name {
+    margin-block: 14px 12px;
+    font-size: min(16.4vw, 4.5rem);
+  }
+
+  /* Only the width holds the pictures now. */
+  .shots {
+    --max-height: 9999px;
+    --max-width: 100cqw;
+    --phone-gap: 0;
+    --phone-align: space-between;
+  }
+}

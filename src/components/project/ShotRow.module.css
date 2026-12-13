@@ -1,0 +1,29 @@
+/*
+ * Pictures are always whole, so each is held by the row's height as well as its width. Whatever holds the row sets
+ * --max-height, optionally --max-width, and for a pair of phones --phone-width, --phone-gap and --phone-align.
+ */
+
+.row {
+  display: block;
+  container-type: inline-size;
+}
+
+.shots {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.shot {
+  --w: min(100cqw, var(--max-height) * var(--ratio), var(--max-width, 100cqw));
+
+  view-transition-group: nearest;
+}
+
+.phones {
+  justify-content: var(--phone-align, flex-end);
+  gap: var(--phone-gap);
+}
+
+.phones .shot {
+  --w: min(var(--phone-width), var(--max-height) / 2.06);
+}

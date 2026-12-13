@@ -1,0 +1,109 @@
+.bandShots {
+  display: grid;
+  gap: 20px;
+  /* The capture has its own margin, so it steps out to line its visible edge up with the page. */
+  margin-left: -16px;
+}
+
+/* The crops that phones get. */
+.bandShots > div {
+  border-radius: var(--radius-media);
+}
+
+.matched {
+  height: clamp(420px, 41.7vw, 600px);
+}
+
+.matched img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+/* A real class card, with a line from each part of it to the request that fills it. */
+.source {
+  --card: clamp(340px, 30.6vw, 440px);
+
+  gap: 0;
+  padding-block: clamp(40px, 4.5vw, 64px);
+}
+
+.sourceCard {
+  flex: none;
+  width: var(--card);
+}
+
+.requests {
+  position: relative;
+  align-self: stretch;
+  width: min(100% - var(--card), 470px);
+}
+
+.requests li {
+  --lead: clamp(48px, 9.7vw, 140px);
+
+  position: absolute;
+  top: var(--at);
+  left: calc(var(--lead) + 20px);
+  /* Centres the first line of text, not the whole label, on the line drawn to the card. */
+  margin-top: calc(var(--text-item) * -0.64);
+}
+
+.requests li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--text-item) * 0.64);
+  right: calc(100% + 20px);
+  width: calc(var(--lead) + var(--card) * var(--reach) - 8px);
+  height: 1.5px;
+  background: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .bandShots {
+    margin-left: 0;
+  }
+}
+
+/* Below this the labels no longer fit beside the card, so they list under it. */
+@media (max-width: 760px) {
+  .source {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    padding: 28px 20px;
+  }
+
+  .sourceCard {
+    width: min(100%, 320px);
+    margin-inline: auto;
+  }
+
+  .requests {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .requests li {
+    position: static;
+    margin-top: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .requests li::before {
+    content: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .matched {
+    height: auto;
+  }
+
+  .matched img {
+    width: min(100%, 300px);
+    height: auto;
+  }
+}

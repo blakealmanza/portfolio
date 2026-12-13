@@ -1,0 +1,11 @@
+@layer media {
+  .phone {
+    --w: clamp(130px, 20.2vw, 290px);
+  }
+
+  .row {
+    display: flex;
+    justify-content: center;
+    gap: clamp(16px, 3.34vw, 48px);
+  }
+}

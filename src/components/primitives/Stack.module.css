@@ -1,0 +1,14 @@
+@layer primitives {
+  .stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .medium {
+    gap: clamp(24px, 2.8vw, 40px);
+  }
+
+  .large {
+    gap: clamp(40px, 5vw, 72px);
+  }
+}

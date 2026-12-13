@@ -1,0 +1,12 @@
+@layer primitives {
+  .figure {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .caption {
+    color: var(--muted);
+  }
+}

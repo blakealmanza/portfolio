@@ -1,0 +1,15 @@
+.inline {
+  white-space: nowrap;
+}
+
+.stacked > span {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+  /* The same box everywhere, so the two sizes of a name line up exactly as one grows into the other. */
+  line-height: 1;
+  white-space: nowrap;
+  view-transition-group: nearest;
+}

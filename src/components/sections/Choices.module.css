@@ -1,0 +1,36 @@
+@layer sections {
+  .choices {
+    gap: 32px 16px;
+  }
+
+  .picture {
+    height: clamp(var(--h) * 0.625px, var(--h) * 0.0694vw, var(--h) * 1px);
+    margin-bottom: 24px;
+    padding: clamp(20px, 2.2vw, 32px);
+    overflow: hidden;
+  }
+
+  /* The screen starts inside the panel and runs off its bottom edge. */
+  .bleed {
+    align-items: flex-start;
+    padding: clamp(24px, 3.34vw, 48px) clamp(20px, 2.8vw, 40px) 0;
+  }
+
+  @media (max-width: 900px) {
+    .choices {
+      gap: 48px;
+    }
+
+    .picture {
+      height: auto;
+      padding-block: 48px;
+    }
+
+    .bleed {
+      /* Read by Screen: it now ends exactly on the panel's edge, so its bottom corners are square. */
+      --foot: 0;
+
+      padding-block: clamp(24px, 5vw, 48px) 0;
+    }
+  }
+}
