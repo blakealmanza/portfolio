@@ -1,0 +1,41 @@
+/* Everything is proportional to --w, the frame's width, so a phone or window looks the same at every size. */
+
+.frame {
+  display: block;
+  flex: none;
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: inherit;
+}
+
+.screen {
+  border-radius: var(--radius, 11px);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.15);
+}
+
+.phone {
+  --bezel: calc(var(--w) * 0.035);
+  --corner: calc(var(--w) * 0.16);
+
+  aspect-ratio: 1 / 2.06;
+  padding: var(--bezel);
+  background: #0b0b0c;
+  border-radius: var(--corner);
+  box-shadow: 0 calc(var(--w) * 0.06) calc(var(--w) * 0.18) rgb(0 0 0 / 0.19);
+}
+
+.phone img {
+  border-radius: calc(var(--corner) - var(--bezel));
+}
+
+.device {
+  border-radius: calc(var(--w) * 0.062);
+  box-shadow: 0 calc(var(--w) * 0.02) calc(var(--w) * 0.06) rgb(0 0 0 / 0.24);
+}
