@@ -34,9 +34,9 @@ const wireframes = [
 
 const services: Pointer[] = [
   { title: "Google Maps", detail: "Draws the satellite view of each hole", side: "left", y: 250, to: [589, 270] },
-  { title: "React and TypeScript", detail: "Works out the yards and the club, right on the phone", side: "left", y: 440, to: [632, 416] },
-  { title: "Phone GPS", detail: "Finds you on the hole", side: "right", y: 105, to: [806, 106] },
-  { title: "AWS Lambda and DynamoDB", detail: "12 functions save rounds and courses, with sign-in through Cognito", side: "right", y: 560, to: [750, 637] },
+  { title: "React and TypeScript", detail: "Works out the yards and the club, right on the phone", side: "left", y: 440, to: [629, 418] },
+  { title: "Phone GPS", detail: "Finds you on the hole", side: "right", y: 105, to: [810, 97] },
+  { title: "AWS Lambda and DynamoDB", detail: "12 functions save rounds and courses, with sign-in through Cognito", side: "right", y: 560, to: [753, 646] },
 ];
 
 /** Shows how one screen was designed, then the rest around it. */
@@ -95,7 +95,7 @@ export function Story() {
       </Beside>
 
       <Section title="What runs behind it" text="It installs from the browser to the home screen, with a serverless API on AWS.">
-        <Annotated height={760} labels={services} edges={{ left: 340, right: 1004, text: 272 }} picture={[507, 40, 330]} small={260}>
+        <Annotated height={760} labels={services} edges={{ left: 340, right: 1004, text: 272 }} picture={[507, 34, 330]} small={260}>
           <Phone className={styles.subject} src={play} alt="Golf Caddie hole map" />
         </Annotated>
       </Section>

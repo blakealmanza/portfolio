@@ -52,3 +52,7 @@ Stories use sections, primitives and media. Sections are made from primitives an
 Shared CSS lives in cascade layers (`src/styles/globals.css`), and a project's own CSS doesn't. So a plain class in `Story.module.css` always wins over a shared component's styles. `composes` doesn't work inside a layer, so shared components add type styles as class names instead.
 
 Crops are given in the image file's own pixels: `region={[x, y, width, height]}`. `phone` takes another region, or another picture, for small screens.
+
+## Credits
+
+`src/app/fonts/RaspiScore.woff2` sets the RaspiScore name. Its letters are adapted from [farsil’s BDF conversion](https://github.com/farsil/ibmfonts) of the IBM CGA typeface, with changed spacing, and shared under the same license, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

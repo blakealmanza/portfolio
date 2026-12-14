@@ -25,5 +25,5 @@
 }
 
 .phones .shot {
-  --w: min(var(--phone-width), var(--max-height) / 2.06);
+  --w: min(var(--phone-width), var(--max-height) / var(--phone-ratio));
 }

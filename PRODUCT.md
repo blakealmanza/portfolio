@@ -40,7 +40,7 @@ Clean, professional, and modern on white. The portfolio itself stays neutral; co
 
 ## Evidence on Hand
 
-Approved copy and real media exist for eight projects: Better Halo, PriceRight, Sideline, Washington State Barrel Racing Info, Annie’s House + Farm Sitting (in progress), Mosaic, Golf Caddie, and Kimbo Learning. Public links: Better Halo (live site and Chrome Web Store), WSBRI (live site), Mosaic and Golf Caddie (GitHub). PriceRight and Annie’s have no public link yet; Sideline’s repository is private; Kimbo is intentionally unlinked. Metrics in use: 1,100+ Better Halo students, 200+ WSBRI users, ~80% less manual event entry, 25+ PriceRight screens redesigned.
+Approved copy and real media exist for ten projects: Better Halo, PriceRight, Sideline, Music App, Washington State Barrel Racing Info, Annie’s House + Farm Sitting (in progress), Mosaic, Golf Caddie, RaspiScore, and Kimbo Learning. Public links: Better Halo (live site and Chrome Web Store), WSBRI (live site), Music App (live site), Mosaic, Golf Caddie and RaspiScore (GitHub). PriceRight and Annie’s have no public link yet; Sideline’s and Music App’s repositories are private; Kimbo is intentionally unlinked. RaspiScore has only run in an emulator, never on a physical display; its scores are confirmed for the NFL, NBA and NHL, and its headlines from ESPN. Metrics in use: 1,100+ Better Halo students, 200+ WSBRI users, ~80% less manual event entry, 25+ PriceRight screens redesigned.
 
 ## Product Principles
 

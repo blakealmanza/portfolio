@@ -19,6 +19,8 @@
   --radius-panel: 20px;
   --radius-card: 12px;
   --radius-media: clamp(10px, 1vw, 14px);
+  /* How tall a phone is for its width, frame included. */
+  --phone-ratio: 2.1;
   --shadow: 0 14px 40px rgb(0 0 0 / 0.12);
   --panel-padding: clamp(28px, 3.4vw, 48px);
   --card-padding: clamp(16px, 1.67vw, 24px);
