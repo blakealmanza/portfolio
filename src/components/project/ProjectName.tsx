@@ -8,8 +8,10 @@ import styles from "./ProjectName.module.css";
  * a tile can arrive stacked on two.
  */
 export function ProjectName({ project, share, stacked = false }: { project: Project; share: ViewTransitionClass; stacked?: boolean }) {
+  const scale = project.face.scale?.[stacked ? "large" : "tile"];
+
   return (
-    <span className={stacked ? styles.stacked : styles.inline} style={faceStyle(project.face)}>
+    <span className={stacked ? styles.stacked : styles.inline} style={{ ...faceStyle(project.face), fontSize: scale && `${scale}em` }}>
       {projectName(project).split(" ").map((word, index) => (
         <span key={word}>
           {index > 0 && " "}

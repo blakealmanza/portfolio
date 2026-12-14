@@ -4,11 +4,13 @@ import { Card, Grid, ItemLabel, Reveal } from "../primitives";
 import styles from "./Choices.module.css";
 import { Section } from "./Section";
 
-/** Choices shown: a picture of each one, with its reason underneath. Two, the first one wider, or three alike. */
-export function Choices({ title, thirds = false, children }: { title: string; thirds?: boolean; children: ReactNode }) {
+const columns = { lead: "minmax(0, 880fr) minmax(0, 448fr)", halves: 2, thirds: 3 };
+
+/** Choices shown: a picture of each one, with its reason underneath. Two with the first one wider, two alike, or three alike. */
+export function Choices({ title, layout = "lead", children }: { title: string; layout?: keyof typeof columns; children: ReactNode }) {
   return (
     <Section title={title}>
-      <Grid columns={thirds ? 3 : "minmax(0, 880fr) minmax(0, 448fr)"} className={styles.choices}>
+      <Grid columns={columns[layout]} className={styles.choices}>
         {children}
       </Grid>
     </Section>

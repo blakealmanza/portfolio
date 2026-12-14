@@ -7,6 +7,14 @@
   }
 
   .caption {
-    color: var(--muted);
+    color: var(--soft, var(--muted));
+  }
+
+  .titled {
+    gap: 24px;
+  }
+
+  .titled .caption {
+    color: inherit;
   }
 }

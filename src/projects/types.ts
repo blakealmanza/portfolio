@@ -5,7 +5,7 @@ export type ProjectLink = {
   href: string;
 };
 
-/** The project's colour on the portfolio. All eight share one lightness and strength, so only the hue changes. */
+/** The project's colour on the portfolio. They all share one lightness and strength, so only the hue changes. */
 export type ProjectTheme = {
   bg: string;
   /** Near-black, with a hint of the background's hue. */
@@ -17,6 +17,8 @@ export type ProjectFace = {
   family: string;
   weight: number;
   tracking: string;
+  /** Sets the name smaller than others, for a typeface drawn much wider: on its tile, and where names are set large. */
+  scale?: { tile: number; large: number };
 };
 
 /** A picture of the product, and the object it is shown as. */

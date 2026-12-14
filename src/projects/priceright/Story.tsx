@@ -99,7 +99,7 @@ export function Story() {
         <Screen className={styles.report} src={priceReport} alt="PDF price report for a lavender soy candle" region={[0, 0, 1836, 1920]} phone={[90, 90, 1660, 1320]} width={765} />
       </Band>
 
-      <Choices thirds title="Less app, clearer price">
+      <Choices layout="thirds" title="Less app, clearer price">
         <Choice height={320} title="Say when no price works" text="No price leaves a 30% margin after 70% in fees. The app names the channel and explains why.">
           <div className={styles.impossible}>
             <p>

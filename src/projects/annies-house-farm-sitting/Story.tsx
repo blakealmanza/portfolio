@@ -65,7 +65,7 @@ export function Story() {
         />
       </Section>
 
-      <Choices thirds title="Seen before a customer sees it">
+      <Choices layout="thirds" title="Seen before a customer sees it">
         <Choice className={styles.state} height={554} title="Still checking" text="Dates stay dimmed until her calendar answers.">
           <Screen src={calendarChecking} alt="Calendar with its dates dimmed while it checks availability" width={341} />
         </Choice>
