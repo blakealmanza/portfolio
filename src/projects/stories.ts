@@ -7,6 +7,7 @@ import { Story as Kimbo } from "./kimbo-learning/Story";
 import { Story as Mosaic } from "./mosaic/Story";
 import { Story as MusicApp } from "./music-app/Story";
 import { Story as PriceRight } from "./priceright/Story";
+import { Story as RaspiScore } from "./raspiscore/Story";
 import { Story as Sideline } from "./sideline/Story";
 import { Story as Wsbri } from "./wsbri/Story";
 
@@ -19,6 +20,7 @@ export const stories: Record<ProjectSlug, ComponentType> = {
   sideline: Sideline,
   "music-app": MusicApp,
   wsbri: Wsbri,
+  raspiscore: RaspiScore,
   "annies-house-farm-sitting": Annies,
   "kimbo-learning": Kimbo,
 };

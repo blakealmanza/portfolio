@@ -1,0 +1,9 @@
+/* Marks the display's edge, which is as black as the band it stands on. */
+.display {
+  outline: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.settings {
+  display: grid;
+  gap: 32px;
+}
