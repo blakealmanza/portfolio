@@ -11,7 +11,7 @@ The home page is one plain sentence, then a grid of the work. Each project has o
 
 ## Color
 
-The portfolio is off-white (`--ground`) with near-black ink (`--ink`), gray supporting text (`--muted`), and a panel (`--panel`) behind small pieces of interface. These neutrals all lean very slightly warm, faint enough that the page still reads as white. Never use pure white or pure black for a surface or text. The one exception is Mosaic's black band, which has to match the black in its renders.
+The portfolio is off-white (`--ground`) with near-black ink (`--ink`), gray supporting text (`--muted`), and a panel (`--panel`) behind small pieces of interface. These neutrals all lean very slightly warm, faint enough that the page still reads as white. Never use pure white or pure black for a surface or text. The two exceptions are the black bands in Mosaic and RaspiScore, which have to match the black in their pictures.
 
 Project colors are one family: about the same lightness and strength, with only the hue changing. Text on them is near-black with a hint of the hue, at 10:1 contrast or better. A new project picks a new hue, never a louder or darker color.
 
@@ -22,13 +22,15 @@ Project colors are one family: about the same lightness and strength, with only 
 | Mosaic | #DBCAFF | #1E1B26 |
 | Golf Caddie | #C4DFA3 | #1A1F14 |
 | Sideline | #BAD7FE | #161D27 |
+| Music App | #FEC2D3 | #26191C |
 | WSBRI | #E8D4BB | #231B11 |
+| RaspiScore | #E8D98F | #201D11 |
 | Annie's | #C3D1AE | #1A1F13 |
 | Kimbo | #A8DDD9 | #10201F |
 
 ## Type
 
-Host Grotesk everywhere. A project's own typeface is used only for its name, never for anything else. Sizes are the `--text-*` tokens in `tokens.css`, used through `src/styles/type.module.css`.
+Host Grotesk everywhere. A project's own typeface is used only for its name, never for anything else. One drawn much wider than the rest is set smaller with `face.scale`. Sizes are the `--text-*` tokens in `tokens.css`, used through `src/styles/type.module.css`.
 
 ## Layout
 
@@ -53,4 +55,4 @@ Host Grotesk everywhere. A project's own typeface is used only for its name, nev
 - `components/media/`: `Screen` for a screenshot or a crop of one, `Phone`, `ShotFrame`, `LoopVideo`.
 - `components/project/`: the three places a project appears in its color, which are its tile, its opening and the next-project band, plus `OriginList`, the rows in About that name a project on its color.
 
-Each case study is composed from these in its own order. The problem statement comes first or second; the order after that is the project’s own. The README says where each kind of change goes.
+Each case study is composed from these in its own order. The problem statement comes first or second; the order after that is the project’s own, and differs from its neighbors. Each idea is told once. The README says where each kind of change goes.
