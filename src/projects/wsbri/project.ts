@@ -13,10 +13,10 @@ export const wsbri = defineProject({
   theme: { bg: "#E8D4BB", ink: "#231B11" },
   tile: {
     span: "narrow",
-    height: 520,
+    height: 600,
     phoneHeight: 369,
     media: [
-      { src: eventCard, alt: "WSBRI event details with registration", frame: "screen", radius: 9, at: { x: 28, y: 133, w: 379 }, phoneAt: { x: 20, y: 76, w: 318 } },
+      { src: eventCard, alt: "WSBRI event details with registration", frame: "screen", radius: 9, at: { x: 28, y: 165, w: 379 }, phoneAt: { x: 20, y: 76, w: 318 } },
     ],
   },
   opening: [{ src: calendar, alt: "WSBRI calendar of barrel racing events, shown with sample events", frame: "screen" }],

@@ -1,0 +1,63 @@
+.hues {
+  display: grid;
+  aspect-ratio: 1;
+  padding: 16% 8%;
+  border-radius: var(--radius-media);
+}
+
+.hues > div {
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+}
+
+.hues span {
+  flex: 1;
+  height: max(3px, var(--share));
+  background: var(--hue, var(--line));
+  border-radius: 4px;
+}
+
+.conversation {
+  display: grid;
+  gap: clamp(28px, 2.8vw, 40px);
+}
+
+.roles > div {
+  display: flex;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.roles dt {
+  flex: none;
+  width: 72px;
+  font-weight: 600;
+}
+
+.roles dd {
+  color: var(--muted);
+}
+
+.scrolled {
+  display: grid;
+  flex: 1;
+  gap: 28px;
+  min-width: 0;
+}
+
+.phone {
+  --w: clamp(120px, 16vw, 231px);
+}
+
+/* Four stages read as two rows of two here, rather than one tall column. */
+@media (max-width: 900px) {
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .phone {
+    --w: min(36vw, 231px);
+  }
+}
