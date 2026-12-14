@@ -21,14 +21,17 @@
   }
 
   .phone {
-    --bezel: calc(var(--w) * 0.035);
-    --corner: calc(var(--w) * 0.16);
+    --bezel: calc(var(--w) * 0.02);
+    --corner: calc(var(--w) * 0.15);
 
-    aspect-ratio: 1 / 2.06;
+    aspect-ratio: 1 / var(--phone-ratio);
     padding: var(--bezel);
     background: #0b0b0c;
     border-radius: var(--corner);
-    box-shadow: 0 calc(var(--w) * 0.06) calc(var(--w) * 0.18) rgb(0 0 0 / 0.19);
+    /* A graphite rim, so the phone keeps its edge when the app on it is dark too. */
+    box-shadow:
+      inset 0 0 0 max(1px, var(--w) * 0.006) #6d6d72,
+      0 calc(var(--w) * 0.06) calc(var(--w) * 0.18) rgb(0 0 0 / 0.19);
   }
 
   .phone img {
